@@ -1,0 +1,175 @@
+executable     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/run_job.sh
+universe       = vanilla
+should_transfer_files = NO
+request_cpus   = 1
+request_memory = 8GB
++JobFlavour    = "tomorrow"
+MY.SendCredential = True
+
+arguments = --year 2022 --run Run2022C-ReReco-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022_Run2022C-ReReco-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022_Run2022C-ReReco-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022_Run2022C-ReReco-v1_voigt.log
+queue
+
+arguments = --year 2022 --run Run2022D-ReReco-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022_Run2022D-ReReco-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022_Run2022D-ReReco-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022_Run2022D-ReReco-v1_voigt.log
+queue
+
+arguments = --year 2022EE --run Run2022E-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022EE_Run2022E-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022EE_Run2022E-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022EE_Run2022E-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2022EE --run Run2022F-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022EE_Run2022F-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022EE_Run2022F-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022EE_Run2022F-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2022EE --run Run2022G-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022EE_Run2022G-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022EE_Run2022G-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2022EE_Run2022G-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2023 --run Run2023C-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2023 --run Run2023C-Prompt-v2 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v2_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v2_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v2_voigt.log
+queue
+
+arguments = --year 2023 --run Run2023C-Prompt-v3 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v3_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v3_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v3_voigt.log
+queue
+
+arguments = --year 2023 --run Run2023C-Prompt-v4 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v4_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v4_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023_Run2023C-Prompt-v4_voigt.log
+queue
+
+arguments = --year 2023BPix --run Run2023D-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023BPix_Run2023D-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023BPix_Run2023D-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023BPix_Run2023D-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2023BPix --run Run2023D-Prompt-v2 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023BPix_Run2023D-Prompt-v2_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023BPix_Run2023D-Prompt-v2_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2023BPix_Run2023D-Prompt-v2_voigt.log
+queue
+
+arguments = --year 2024 --run Run2024C-ReReco-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024C-ReReco-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024C-ReReco-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024C-ReReco-v1_voigt.log
+queue
+
+arguments = --year 2024 --run Run2024D-ReReco-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024D-ReReco-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024D-ReReco-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024D-ReReco-v1_voigt.log
+queue
+
+arguments = --year 2024 --run Run2024E-ReReco-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024E-ReReco-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024E-ReReco-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024E-ReReco-v1_voigt.log
+queue
+
+arguments = --year 2024 --run Run2024F-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024F-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024F-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024F-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2024 --run Run2024G-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024G-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024G-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024G-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2024 --run Run2024H-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024H-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024H-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024H-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2024 --run Run2024I-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024I-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024I-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024I-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2024 --run Run2024I-Prompt-v2 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024I-Prompt-v2_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024I-Prompt-v2_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2024_Run2024I-Prompt-v2_voigt.log
+queue
+
+arguments = --year 2025 --run Run2025C-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025C-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025C-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025C-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2025 --run Run2025C-Prompt-v2 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025C-Prompt-v2_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025C-Prompt-v2_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025C-Prompt-v2_voigt.log
+queue
+
+arguments = --year 2025 --run Run2025D-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025D-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025D-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025D-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2025 --run Run2025E-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025E-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025E-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025E-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2025 --run Run2025F-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025F-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025F-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025F-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2025 --run Run2025F-Prompt-v2 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025F-Prompt-v2_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025F-Prompt-v2_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025F-Prompt-v2_voigt.log
+queue
+
+arguments = --year 2025 --run Run2025G-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025G-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025G-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2025_Run2025G-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2026 --run Run2026B-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2026_Run2026B-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2026_Run2026B-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2026_Run2026B-Prompt-v1_voigt.log
+queue
+
+arguments = --year 2026 --run Run2026D-Prompt-v1 --outdir /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/data_fit_results --eta-edges 0.0 1.0 1.5 2.0 --signal voigt
+output    = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2026_Run2026D-Prompt-v1_voigt.out
+error     = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2026_Run2026D-Prompt-v1_voigt.err
+log       = /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid/condor_logs/2026_Run2026D-Prompt-v1_voigt.log
+queue

@@ -1,0 +1,62 @@
+000 (21792152.024.000) 12/04 15:42:39 Job submitted from host: <137.138.76.70:9618?addrs=137.138.76.70-9618+[2001-1458-d00-1c--49]-9618&alias=bigbird11.cern.ch&noUDP&sock=schedd_5665_4c1a>
+    WARNING: Committed job submission into the queue with the following warning(s): QMGMT:0: Your job's requested CPU cores and/or memory were adjusted to match the 3 GB per core ratio and/or multicore requirements:
+- CPU cores: 1 -> 3
+- Memory: 8192 MB -> 9000 MB
+See: https://batchdocs.web.cern.ch/local/submit.html#cpus-and-memory
+
+...
+040 (21792152.024.000) 12/04 15:45:11 Started transferring input files
+	Transferring to host: <188.185.193.185:9618?addrs=188.185.193.185-9618+[2001-1458-303-20--100-b5]-9618&alias=b9p19p8898.cern.ch&noUDP&sock=slot1_21_3395_d5a3_34237>
+...
+040 (21792152.024.000) 12/04 15:45:11 Finished transferring input files
+...
+001 (21792152.024.000) 12/04 15:45:13 Job executing on host: <188.185.193.185:9618?addrs=188.185.193.185-9618+[2001-1458-303-20--100-b5]-9618&alias=b9p19p8898.cern.ch&noUDP&sock=startd_2637_5754>
+	SlotName: slot1_21@b9p19p8898.cern.ch
+	CondorScratchDir = "/pool/condor/dir_2951723"
+	Cpus = 3
+	Disk = 3871
+	GPUs = 0
+	Memory = 9000
+...
+006 (21792152.024.000) 12/04 15:45:21 Image size of job updated: 116904
+	115  -  MemoryUsage of job (MB)
+	116904  -  ResidentSetSize of job (KB)
+...
+006 (21792152.024.000) 12/04 15:50:21 Image size of job updated: 563780
+	551  -  MemoryUsage of job (MB)
+	563780  -  ResidentSetSize of job (KB)
+...
+006 (21792152.024.000) 12/04 15:55:22 Image size of job updated: 1168688
+	1142  -  MemoryUsage of job (MB)
+	1168688  -  ResidentSetSize of job (KB)
+...
+006 (21792152.024.000) 12/04 16:00:22 Image size of job updated: 1298680
+	1269  -  MemoryUsage of job (MB)
+	1298680  -  ResidentSetSize of job (KB)
+...
+006 (21792152.024.000) 12/04 16:03:13 Image size of job updated: 1299024
+	1269  -  MemoryUsage of job (MB)
+	1298680  -  ResidentSetSize of job (KB)
+...
+040 (21792152.024.000) 12/04 16:03:13 Started transferring output files
+...
+040 (21792152.024.000) 12/04 16:03:13 Finished transferring output files
+...
+004 (21792152.024.000) 12/04 16:03:13 Job was evicted. Code 1023 Subcode 0
+	(0) CPU times
+		Usr 0 00:11:59, Sys 0 00:00:17  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+	9334  -  Run Bytes Sent By Job
+	270  -  Run Bytes Received By Job
+	Reason: via condor_rm (by user mcortino)
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :     0.99        3         3 
+	   Disk (KB)            :    34           1      3871 
+	   GPUs                 :                           0 
+	   Memory (MB)          :  1269        9000      9000 
+	   TimeExecute (s)      :  1081                       
+	   TimeSlotBusy (s)     :  1083                       
+...
+009 (21792152.024.000) 12/04 16:03:13 Job was aborted.
+	via condor_rm (by user mcortino)
+...

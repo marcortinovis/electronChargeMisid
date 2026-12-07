@@ -1,0 +1,250 @@
+000 (21791936.000.000) 12/04 15:27:42 Job submitted from host: <137.138.76.70:9618?addrs=137.138.76.70-9618+[2001-1458-d00-1c--49]-9618&alias=bigbird11.cern.ch&noUDP&sock=schedd_5665_4c1a>
+    WARNING: Committed job submission into the queue with the following warning(s): QMGMT:0: Your job's requested CPU cores and/or memory were adjusted to match the 3 GB per core ratio and/or multicore requirements:
+- CPU cores: 1 -> 3
+- Memory: 8192 MB -> 9000 MB
+See: https://batchdocs.web.cern.ch/local/submit.html#cpus-and-memory
+
+...
+040 (21791936.000.000) 12/04 15:28:01 Started transferring input files
+	Transferring to host: <188.185.211.231:9618?addrs=188.185.211.231-9618+[2001-1458-303-17--100-63]-9618&alias=b9p24p1762.cern.ch&noUDP&sock=slot1_17_8041_5ca0_42832>
+...
+040 (21791936.000.000) 12/04 15:28:01 Finished transferring input files
+...
+001 (21791936.000.000) 12/04 15:28:02 Job executing on host: <188.185.211.231:9618?addrs=188.185.211.231-9618+[2001-1458-303-17--100-63]-9618&alias=b9p24p1762.cern.ch&noUDP&sock=startd_6932_5a99>
+	SlotName: slot1_17@b9p24p1762.cern.ch
+	CondorScratchDir = "/pool/condor/dir_2517699"
+	Cpus = 3
+	Disk = 3704
+	GPUs = 0
+	Memory = 9000
+...
+006 (21791936.000.000) 12/04 15:28:08 Image size of job updated: 396
+	0  -  MemoryUsage of job (MB)
+	0  -  ResidentSetSize of job (KB)
+...
+040 (21791936.000.000) 12/04 15:28:08 Started transferring output files
+...
+040 (21791936.000.000) 12/04 15:28:08 Finished transferring output files
+...
+005 (21791936.000.000) 12/04 15:28:08 Job terminated.
+	(1) Normal termination (return value 1)
+		Usr 0 00:00:01, Sys 0 00:00:01  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:00:01, Sys 0 00:00:01  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	323  -  Run Bytes Sent By Job
+	272  -  Run Bytes Received By Job
+	323  -  Total Bytes Sent By Job
+	272  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :        0        3         3 
+	   Disk (KB)            :       29        1      3704 
+	   GPUs                 :                           0 
+	   Memory (MB)          :        0     9000      9000 
+	   TimeExecute (s)      :        6                    
+	   TimeSlotBusy (s)     :        7                    
+...
+000 (21791937.000.000) 12/04 15:28:52 Job submitted from host: <137.138.76.70:9618?addrs=137.138.76.70-9618+[2001-1458-d00-1c--49]-9618&alias=bigbird11.cern.ch&noUDP&sock=schedd_5665_4c1a>
+    WARNING: Committed job submission into the queue with the following warning(s): QMGMT:0: Your job's requested CPU cores and/or memory were adjusted to match the 3 GB per core ratio and/or multicore requirements:
+- CPU cores: 1 -> 3
+- Memory: 8192 MB -> 9000 MB
+See: https://batchdocs.web.cern.ch/local/submit.html#cpus-and-memory
+
+...
+040 (21791937.000.000) 12/04 15:29:01 Started transferring input files
+	Transferring to host: <128.142.248.176:9618?addrs=128.142.248.176-9618+[2001-1458-301-73--100-af]-9618&alias=b9g23p9233.cern.ch&noUDP&sock=slot1_11_7574_516d_142020>
+...
+040 (21791937.000.000) 12/04 15:29:01 Finished transferring input files
+...
+001 (21791937.000.000) 12/04 15:29:03 Job executing on host: <128.142.248.176:9618?addrs=128.142.248.176-9618+[2001-1458-301-73--100-af]-9618&alias=b9g23p9233.cern.ch&noUDP&sock=startd_6676_c25a>
+	SlotName: slot1_11@b9g23p9233.cern.ch
+	CondorScratchDir = "/pool/condor/dir_2623432"
+	Cpus = 3
+	Disk = 3839
+	GPUs = 0
+	Memory = 9000
+...
+006 (21791937.000.000) 12/04 15:29:10 Image size of job updated: 60128
+	0  -  MemoryUsage of job (MB)
+	0  -  ResidentSetSize of job (KB)
+...
+040 (21791937.000.000) 12/04 15:29:10 Started transferring output files
+...
+040 (21791937.000.000) 12/04 15:29:10 Finished transferring output files
+...
+005 (21791937.000.000) 12/04 15:29:10 Job terminated.
+	(1) Normal termination (return value 1)
+		Usr 0 00:00:02, Sys 0 00:00:01  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:00:02, Sys 0 00:00:01  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	323  -  Run Bytes Sent By Job
+	269  -  Run Bytes Received By Job
+	323  -  Total Bytes Sent By Job
+	269  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :        0        3         3 
+	   Disk (KB)            :       29        1      3839 
+	   GPUs                 :                           0 
+	   Memory (MB)          :        0     9000      9000 
+	   TimeExecute (s)      :        8                    
+	   TimeSlotBusy (s)     :       10                    
+...
+000 (21792043.000.000) 12/04 15:30:35 Job submitted from host: <137.138.76.70:9618?addrs=137.138.76.70-9618+[2001-1458-d00-1c--49]-9618&alias=bigbird11.cern.ch&noUDP&sock=schedd_5665_4c1a>
+    WARNING: Committed job submission into the queue with the following warning(s): QMGMT:0: Your job's requested CPU cores and/or memory were adjusted to match the 3 GB per core ratio and/or multicore requirements:
+- CPU cores: 1 -> 3
+- Memory: 8192 MB -> 9000 MB
+See: https://batchdocs.web.cern.ch/local/submit.html#cpus-and-memory
+
+...
+040 (21792043.000.000) 12/04 15:31:05 Started transferring input files
+	Transferring to host: <188.185.210.189:9618?addrs=188.185.210.189-9618+[2001-1458-303-15--100-39]-9618&alias=b9p22p3993.cern.ch&noUDP&sock=slot1_15_4967_7363_3464>
+...
+040 (21792043.000.000) 12/04 15:31:05 Finished transferring input files
+...
+001 (21792043.000.000) 12/04 15:31:06 Job executing on host: <188.185.210.189:9618?addrs=188.185.210.189-9618+[2001-1458-303-15--100-39]-9618&alias=b9p22p3993.cern.ch&noUDP&sock=startd_4151_d1b7>
+	SlotName: slot1_15@b9p22p3993.cern.ch
+	CondorScratchDir = "/pool/condor/dir_2496502"
+	Cpus = 3
+	Disk = 3869
+	GPUs = 0
+	Memory = 9000
+...
+006 (21792043.000.000) 12/04 15:31:12 Image size of job updated: 1116
+	0  -  MemoryUsage of job (MB)
+	0  -  ResidentSetSize of job (KB)
+...
+040 (21792043.000.000) 12/04 15:31:12 Started transferring output files
+...
+040 (21792043.000.000) 12/04 15:31:12 Finished transferring output files
+...
+005 (21792043.000.000) 12/04 15:31:12 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:00:01, Sys 0 00:00:02  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:00:01, Sys 0 00:00:02  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	442  -  Run Bytes Sent By Job
+	269  -  Run Bytes Received By Job
+	442  -  Total Bytes Sent By Job
+	269  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :        0        3         3 
+	   Disk (KB)            :       28        1      3869 
+	   GPUs                 :                           0 
+	   Memory (MB)          :        0     9000      9000 
+	   TimeExecute (s)      :        6                    
+	   TimeSlotBusy (s)     :        7                    
+...
+000 (21792044.000.000) 12/04 15:31:19 Job submitted from host: <137.138.76.70:9618?addrs=137.138.76.70-9618+[2001-1458-d00-1c--49]-9618&alias=bigbird11.cern.ch&noUDP&sock=schedd_5665_4c1a>
+    WARNING: Committed job submission into the queue with the following warning(s): QMGMT:0: Your job's requested CPU cores and/or memory were adjusted to match the 3 GB per core ratio and/or multicore requirements:
+- CPU cores: 1 -> 3
+- Memory: 8192 MB -> 9000 MB
+See: https://batchdocs.web.cern.ch/local/submit.html#cpus-and-memory
+
+...
+040 (21792044.000.000) 12/04 15:31:50 Started transferring input files
+	Transferring to host: <188.185.214.208:9618?addrs=188.185.214.208-9618+[2001-1458-303-1d--100-4c]-9618&alias=b9p30p1409.cern.ch&noUDP&sock=slot1_3_7009_3976_42063>
+...
+040 (21792044.000.000) 12/04 15:31:50 Finished transferring input files
+...
+001 (21792044.000.000) 12/04 15:31:51 Job executing on host: <188.185.214.208:9618?addrs=188.185.214.208-9618+[2001-1458-303-1d--100-4c]-9618&alias=b9p30p1409.cern.ch&noUDP&sock=startd_6344_08e8>
+	SlotName: slot1_3@b9p30p1409.cern.ch
+	CondorScratchDir = "/pool/condor/dir_2731963"
+	Cpus = 3
+	Disk = 3887
+	GPUs = 0
+	Memory = 9000
+...
+006 (21792044.000.000) 12/04 15:31:59 Image size of job updated: 160456
+	157  -  MemoryUsage of job (MB)
+	160456  -  ResidentSetSize of job (KB)
+...
+006 (21792044.000.000) 12/04 15:36:59 Image size of job updated: 876052
+	856  -  MemoryUsage of job (MB)
+	876052  -  ResidentSetSize of job (KB)
+...
+006 (21792044.000.000) 12/04 15:39:15 Image size of job updated: 905448
+	856  -  MemoryUsage of job (MB)
+	876052  -  ResidentSetSize of job (KB)
+...
+040 (21792044.000.000) 12/04 15:39:16 Started transferring output files
+...
+040 (21792044.000.000) 12/04 15:39:16 Finished transferring output files
+...
+005 (21792044.000.000) 12/04 15:39:16 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:05:45, Sys 0 00:00:09  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:05:45, Sys 0 00:00:09  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	14369  -  Run Bytes Sent By Job
+	270  -  Run Bytes Received By Job
+	14369  -  Total Bytes Sent By Job
+	270  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :                 3         3 
+	   Disk (KB)            :       30        1      3887 
+	   GPUs                 :                           0 
+	   Memory (MB)          :      856     9000      9000 
+	   TimeExecute (s)      :      444                    
+	   TimeSlotBusy (s)     :      446                    
+...
+000 (21792152.016.000) 12/04 15:42:39 Job submitted from host: <137.138.76.70:9618?addrs=137.138.76.70-9618+[2001-1458-d00-1c--49]-9618&alias=bigbird11.cern.ch&noUDP&sock=schedd_5665_4c1a>
+    WARNING: Committed job submission into the queue with the following warning(s): QMGMT:0: Your job's requested CPU cores and/or memory were adjusted to match the 3 GB per core ratio and/or multicore requirements:
+- CPU cores: 1 -> 3
+- Memory: 8192 MB -> 9000 MB
+See: https://batchdocs.web.cern.ch/local/submit.html#cpus-and-memory
+
+...
+040 (21792152.016.000) 12/04 15:45:11 Started transferring input files
+	Transferring to host: <188.185.194.184:9618?addrs=188.185.194.184-9618+[2001-1458-303-21--100-b4]-9618&alias=b9p20p7797.cern.ch&noUDP&sock=slot1_1_5817_5a46_37288>
+...
+040 (21792152.016.000) 12/04 15:45:11 Finished transferring input files
+...
+001 (21792152.016.000) 12/04 15:45:13 Job executing on host: <188.185.194.184:9618?addrs=188.185.194.184-9618+[2001-1458-303-21--100-b4]-9618&alias=b9p20p7797.cern.ch&noUDP&sock=startd_4746_f091>
+	SlotName: slot1_1@b9p20p7797.cern.ch
+	CondorScratchDir = "/pool/condor/dir_2363931"
+	Cpus = 3
+	Disk = 3826
+	GPUs = 0
+	Memory = 9000
+...
+006 (21792152.016.000) 12/04 15:45:21 Image size of job updated: 204340
+	200  -  MemoryUsage of job (MB)
+	204340  -  ResidentSetSize of job (KB)
+...
+006 (21792152.016.000) 12/04 15:50:21 Image size of job updated: 868868
+	849  -  MemoryUsage of job (MB)
+	868868  -  ResidentSetSize of job (KB)
+...
+006 (21792152.016.000) 12/04 15:55:22 Image size of job updated: 869568
+	850  -  MemoryUsage of job (MB)
+	869568  -  ResidentSetSize of job (KB)
+...
+006 (21792152.016.000) 12/04 15:55:48 Image size of job updated: 932464
+	850  -  MemoryUsage of job (MB)
+	869568  -  ResidentSetSize of job (KB)
+...
+040 (21792152.016.000) 12/04 15:55:48 Started transferring output files
+...
+040 (21792152.016.000) 12/04 15:55:48 Finished transferring output files
+...
+005 (21792152.016.000) 12/04 15:55:48 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:07:54, Sys 0 00:00:07  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:07:54, Sys 0 00:00:07  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	14369  -  Run Bytes Sent By Job
+	270  -  Run Bytes Received By Job
+	14369  -  Total Bytes Sent By Job
+	270  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :                 3         3 
+	   Disk (KB)            :       30        1      3826 
+	   GPUs                 :                           0 
+	   Memory (MB)          :      850     9000      9000 
+	   TimeExecute (s)      :      636                    
+	   TimeSlotBusy (s)     :      638                    
+...

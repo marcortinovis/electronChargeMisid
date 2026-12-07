@@ -1,0 +1,66 @@
+000 (21819764.003.000) 12/07 10:21:39 Job submitted from host: <137.138.76.70:9618?addrs=137.138.76.70-9618+[2001-1458-d00-1c--49]-9618&alias=bigbird11.cern.ch&noUDP&sock=schedd_5665_4c1a>
+    WARNING: Committed job submission into the queue with the following warning(s): QMGMT:0: Your job's requested CPU cores and/or memory were adjusted to match the 3 GB per core ratio and/or multicore requirements:
+- CPU cores: 1 -> 3
+- Memory: 8192 MB -> 9000 MB
+See: https://batchdocs.web.cern.ch/local/submit.html#cpus-and-memory
+
+...
+040 (21819764.003.000) 12/07 10:22:37 Started transferring input files
+	Transferring to host: <188.185.196.82:9618?addrs=188.185.196.82-9618+[2001-1458-303-23--100-4e]-9618&alias=b9p16p5329.cern.ch&noUDP&sock=slot1_23_7361_3d84_34361>
+...
+040 (21819764.003.000) 12/07 10:22:37 Finished transferring input files
+...
+001 (21819764.003.000) 12/07 10:22:39 Job executing on host: <188.185.196.82:9618?addrs=188.185.196.82-9618+[2001-1458-303-23--100-4e]-9618&alias=b9p16p5329.cern.ch&noUDP&sock=startd_6759_b0b6>
+	SlotName: slot1_23@b9p16p5329.cern.ch
+	CondorScratchDir = "/pool/condor/dir_2724187"
+	Cpus = 3
+	Disk = 3980
+	GPUs = 0
+	Memory = 9000
+...
+006 (21819764.003.000) 12/07 10:22:47 Image size of job updated: 34944
+	35  -  MemoryUsage of job (MB)
+	34944  -  ResidentSetSize of job (KB)
+...
+006 (21819764.003.000) 12/07 10:27:47 Image size of job updated: 848452
+	829  -  MemoryUsage of job (MB)
+	848452  -  ResidentSetSize of job (KB)
+...
+006 (21819764.003.000) 12/07 10:32:48 Image size of job updated: 2060528
+	2013  -  MemoryUsage of job (MB)
+	2060528  -  ResidentSetSize of job (KB)
+...
+006 (21819764.003.000) 12/07 10:47:50 Image size of job updated: 2060556
+	2013  -  MemoryUsage of job (MB)
+	2060556  -  ResidentSetSize of job (KB)
+...
+006 (21819764.003.000) 12/07 10:52:50 Image size of job updated: 2060940
+	2013  -  MemoryUsage of job (MB)
+	2060940  -  ResidentSetSize of job (KB)
+...
+006 (21819764.003.000) 12/07 10:55:23 Image size of job updated: 2205904
+	2013  -  MemoryUsage of job (MB)
+	2060940  -  ResidentSetSize of job (KB)
+...
+040 (21819764.003.000) 12/07 10:55:23 Started transferring output files
+...
+040 (21819764.003.000) 12/07 10:55:23 Finished transferring output files
+...
+005 (21819764.003.000) 12/07 10:55:23 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:27:04, Sys 0 00:00:17  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:27:04, Sys 0 00:00:17  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	14434  -  Run Bytes Sent By Job
+	270  -  Run Bytes Received By Job
+	14434  -  Total Bytes Sent By Job
+	270  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :     1.00        3         3 
+	   Disk (KB)            :    39           1      3980 
+	   GPUs                 :                           0 
+	   Memory (MB)          :  2013        9000      9000 
+	   TimeExecute (s)      :  1965                       
+	   TimeSlotBusy (s)     :  1967                       
+...

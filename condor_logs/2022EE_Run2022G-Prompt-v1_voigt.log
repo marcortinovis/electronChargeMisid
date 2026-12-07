@@ -1,0 +1,50 @@
+000 (21819764.004.000) 12/07 10:21:39 Job submitted from host: <137.138.76.70:9618?addrs=137.138.76.70-9618+[2001-1458-d00-1c--49]-9618&alias=bigbird11.cern.ch&noUDP&sock=schedd_5665_4c1a>
+    WARNING: Committed job submission into the queue with the following warning(s): QMGMT:0: Your job's requested CPU cores and/or memory were adjusted to match the 3 GB per core ratio and/or multicore requirements:
+- CPU cores: 1 -> 3
+- Memory: 8192 MB -> 9000 MB
+See: https://batchdocs.web.cern.ch/local/submit.html#cpus-and-memory
+
+...
+040 (21819764.004.000) 12/07 10:22:38 Started transferring input files
+	Transferring to host: <188.185.192.170:9618?addrs=188.185.192.170-9618+[2001-1458-303-1f--100-a6]-9618&alias=b9p13p0624.cern.ch&noUDP&sock=slot1_26_6187_0d15_14424>
+...
+040 (21819764.004.000) 12/07 10:22:38 Finished transferring input files
+...
+001 (21819764.004.000) 12/07 10:22:39 Job executing on host: <188.185.192.170:9618?addrs=188.185.192.170-9618+[2001-1458-303-1f--100-a6]-9618&alias=b9p13p0624.cern.ch&noUDP&sock=startd_4798_9b7e>
+	SlotName: slot1_26@b9p13p0624.cern.ch
+	CondorScratchDir = "/pool/condor/dir_1752336"
+	Cpus = 3
+	Disk = 3909
+	GPUs = 0
+	Memory = 9000
+...
+006 (21819764.004.000) 12/07 10:22:48 Image size of job updated: 38188
+	38  -  MemoryUsage of job (MB)
+	38188  -  ResidentSetSize of job (KB)
+...
+006 (21819764.004.000) 12/07 10:27:22 Image size of job updated: 630788
+	38  -  MemoryUsage of job (MB)
+	38188  -  ResidentSetSize of job (KB)
+...
+040 (21819764.004.000) 12/07 10:27:22 Started transferring output files
+...
+040 (21819764.004.000) 12/07 10:27:22 Finished transferring output files
+...
+005 (21819764.004.000) 12/07 10:27:23 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:03:37, Sys 0 00:00:06  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:03:37, Sys 0 00:00:06  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	14425  -  Run Bytes Sent By Job
+	270  -  Run Bytes Received By Job
+	14425  -  Total Bytes Sent By Job
+	270  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :        0        3         3 
+	   Disk (KB)            :       38        1      3909 
+	   GPUs                 :                           0 
+	   Memory (MB)          :       38     9000      9000 
+	   TimeExecute (s)      :      283                    
+	   TimeSlotBusy (s)     :      286                    
+...

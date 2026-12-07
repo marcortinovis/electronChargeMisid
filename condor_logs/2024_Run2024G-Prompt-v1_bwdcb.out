@@ -1,0 +1,158 @@
+------------------------------------------------
+Latinos framework loaded!
+Location: /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid
+------------------------------------------------
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_ss_r0' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_os_r0' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_ss_r1' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_os_r1' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_ss_r2' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_os_r2' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_ss_r3' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_os_r3' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_ss_r4' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_os_r4' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_ss_r5' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_os_r5' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_ss_r6' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_os_r6' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_ss_r7' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_os_r7' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_ss_r8' exceeds the safe range of (0, inf). Advise to limit its range.
+[#0] WARNING:InputArguments -- The parameter 'gamma_z' with range [-inf, inf] of the RooBreitWigner 'bw_os_r8' exceeds the safe range of (0, inf). Advise to limit its range.
+
+  RooFitResult: minimized FCN value: -1.08162e+08, estimated distance to minimum: 13.5962
+                covariance matrix quality: Full matrix, but forced positive-definite
+                Status : MIGRAD=-1 HESSE=3 
+
+    Floating Parameter    FinalValue +/-  Error   
+  --------------------  --------------------------
+           N_bkg_os_r0    8.1349e+04 +/-  7.14e-01
+           N_bkg_os_r1    1.1699e+04 +/-  7.14e-01
+           N_bkg_os_r2    9.5848e+03 +/-  7.14e-01
+           N_bkg_os_r3    1.8766e+04 +/-  7.14e-01
+           N_bkg_os_r4    6.4776e+03 +/-  7.14e-01
+           N_bkg_os_r5    8.8121e+01 +/-  7.14e-01
+           N_bkg_os_r6    1.3887e+04 +/-  7.14e-01
+           N_bkg_os_r7    1.0457e+03 +/-  7.14e-01
+           N_bkg_os_r8    7.0901e+02 +/-  7.14e-01
+           N_bkg_ss_r0    1.1441e+03 +/-  7.14e-01
+           N_bkg_ss_r1    2.0220e+01 +/-  7.13e-01
+           N_bkg_ss_r2    1.5515e+02 +/-  7.14e-01
+           N_bkg_ss_r3    1.2856e+02 +/-  7.14e-01
+           N_bkg_ss_r4    9.6451e+01 +/-  7.14e-01
+           N_bkg_ss_r5    5.0186e+02 +/-  7.14e-01
+           N_bkg_ss_r6    9.6361e-01 +/-  6.02e-01
+           N_bkg_ss_r7    5.5767e+02 +/-  7.14e-01
+           N_bkg_ss_r8    8.1089e+02 +/-  7.14e-01
+              N_sig_r0    3.8829e+06 +/-  7.14e-01
+              N_sig_r1    1.4507e+06 +/-  7.14e-01
+              N_sig_r2    9.7611e+05 +/-  7.14e-01
+              N_sig_r3    1.3663e+06 +/-  7.14e-01
+              N_sig_r4    4.7926e+05 +/-  7.14e-01
+              N_sig_r5    3.8096e+05 +/-  7.14e-01
+              N_sig_r6    8.6478e+05 +/-  7.14e-01
+              N_sig_r7    3.5653e+05 +/-  7.14e-01
+              N_sig_r8    3.4133e+05 +/-  7.14e-01
+            alpha_L_r0    1.0333e+00 +/-  2.08e-03
+            alpha_L_r1    8.5097e-01 +/-  2.50e-03
+            alpha_L_r2    8.9811e-01 +/-  3.41e-03
+            alpha_L_r3    9.8290e-01 +/-  3.12e-03
+            alpha_L_r4    9.8950e-01 +/-  1.91e-02
+            alpha_L_r5    9.1070e-01 +/-  5.48e-03
+            alpha_L_r6    1.0373e+00 +/-  4.28e-03
+            alpha_L_r7    9.4059e-01 +/-  6.26e-03
+            alpha_L_r8    9.2004e-01 +/-  6.06e-03
+            alpha_R_r0    1.9502e+00 +/-  1.28e-02
+            alpha_R_r1    2.2264e+00 +/-  3.74e-02
+            alpha_R_r2    3.0017e+00 +/-  2.71e-02
+            alpha_R_r3    2.0039e+00 +/-  2.81e-02
+            alpha_R_r4    2.4144e+00 +/-  1.04e-01
+            alpha_R_r5    2.2541e+00 +/-  6.39e-02
+            alpha_R_r6    2.3182e+00 +/-  5.29e-02
+            alpha_R_r7    3.0938e+00 +/-  4.72e-02
+            alpha_R_r8    2.5760e+00 +/-  7.89e-02
+              dm_os_r0   -5.1596e-01 +/-  1.67e-03
+              dm_os_r1   -7.4860e-01 +/-  3.77e-03
+              dm_os_r2   -7.6636e-01 +/-  4.95e-03
+              dm_os_r3   -3.6861e-01 +/-  3.47e-03
+              dm_os_r4   -5.9093e-01 +/-  8.48e-03
+              dm_os_r5   -6.1398e-01 +/-  8.09e-03
+              dm_os_r6   -3.4590e-01 +/-  4.57e-03
+              dm_os_r7   -6.1021e-01 +/-  8.55e-03
+              dm_os_r8   -6.1421e-01 +/-  8.68e-03
+              dm_ss_r0   -1.2210e+00 +/-  4.08e-02
+              dm_ss_r1   -2.4889e+00 +/-  5.10e-02
+              dm_ss_r2   -2.4309e+00 +/-  5.91e-02
+              dm_ss_r3   -1.3539e+00 +/-  4.50e-02
+              dm_ss_r4   -1.5693e+00 +/-  7.04e-02
+              dm_ss_r5   -1.7427e+00 +/-  6.59e-02
+              dm_ss_r6   -1.3180e+00 +/-  4.79e-02
+              dm_ss_r7   -1.5534e+00 +/-  7.00e-02
+              dm_ss_r8   -1.5359e+00 +/-  6.33e-02
+                 eps_0    1.1349e-03 +/-  1.06e-05
+                 eps_1    6.0358e-03 +/-  3.56e-05
+                 eps_2    9.2869e-03 +/-  5.09e-05
+                n_L_r0    1.0975e+01 +/-  1.89e-01
+                n_L_r1    3.3804e+01 +/-  2.23e+00
+                n_L_r2    4.0840e+01 +/-  3.70e+00
+                n_L_r3    2.5255e+01 +/-  1.39e+00
+                n_L_r4    4.5949e+01 +/-  1.02e+01
+                n_L_r5    4.7057e+01 +/-  9.57e+00
+                n_L_r6    3.6435e+01 +/-  2.84e+00
+                n_L_r7    4.8500e+01 +/-  1.08e+01
+                n_L_r8    5.1272e+01 +/-  1.14e+01
+                n_R_r0    1.2312e+01 +/-  7.70e-01
+                n_R_r1    3.1099e+01 +/-  1.54e+01
+                n_R_r2    5.8593e+01 +/-  3.20e+01
+                n_R_r3    8.5648e+01 +/-  2.79e+01
+                n_R_r4    1.6935e+01 +/-  5.18e+01
+                n_R_r5    4.1443e+01 +/-  6.94e+01
+                n_R_r6    1.2794e+01 +/-  2.30e+00
+                n_R_r7    1.0651e+01 +/-  1.91e+01
+                n_R_r8    4.7061e+00 +/-  4.76e+00
+           sigma_os_r0    1.5742e+00 +/-  1.96e-03
+           sigma_os_r1    2.4793e+00 +/-  3.83e-03
+           sigma_os_r2    2.7916e+00 +/-  4.99e-03
+           sigma_os_r3    2.2729e+00 +/-  3.71e-03
+           sigma_os_r4    2.9156e+00 +/-  1.97e-02
+           sigma_os_r5    2.9856e+00 +/-  8.14e-03
+           sigma_os_r6    2.5029e+00 +/-  4.79e-03
+           sigma_os_r7    2.9830e+00 +/-  8.88e-03
+           sigma_os_r8    2.9638e+00 +/-  8.97e-03
+           sigma_ss_r0    2.2384e+00 +/-  4.14e-02
+           sigma_ss_r1    3.6543e+00 +/-  5.31e-02
+           sigma_ss_r2    3.6767e+00 +/-  5.31e-02
+           sigma_ss_r3    3.0821e+00 +/-  4.86e-02
+           sigma_ss_r4    3.6279e+00 +/-  7.17e-02
+           sigma_ss_r5    3.3706e+00 +/-  6.53e-02
+           sigma_ss_r6    3.3707e+00 +/-  5.12e-02
+           sigma_ss_r7    3.3194e+00 +/-  6.72e-02
+           sigma_ss_r8    3.1176e+00 +/-  6.08e-02
+             tau_os_r0    7.7769e-02 +/-  2.19e-03
+             tau_os_r1   -3.3156e-02 +/-  1.07e-02
+             tau_os_r2   -7.5877e-02 +/-  9.81e-03
+             tau_os_r3   -3.5226e-02 +/-  6.47e-03
+             tau_os_r4   -5.3665e-02 +/-  1.31e-01
+             tau_os_r5    3.1323e-02 +/-  2.20e-01
+             tau_os_r6   -8.2021e-02 +/-  6.91e-03
+             tau_os_r7   -1.4362e-01 +/-  6.71e-02
+             tau_os_r8   -1.5233e-01 +/-  8.46e-02
+             tau_ss_r0    2.9047e-02 +/-  8.76e-03
+             tau_ss_r1    2.2543e-01 +/-  1.19e-01
+             tau_ss_r2    1.0523e-01 +/-  1.26e-01
+             tau_ss_r3   -2.3847e-01 +/-  6.92e-02
+             tau_ss_r4    2.9561e-01 +/-  2.54e-02
+             tau_ss_r5    1.0102e-01 +/-  1.93e-02
+             tau_ss_r6    8.5725e-02 +/-  1.91e-01
+             tau_ss_r7    4.6035e-02 +/-  1.67e-02
+             tau_ss_r8    5.1536e-02 +/-  1.20e-02
+
+Need to query for files for folder /eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano/Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_EGamma__old/DATAl2loose2024v15__l2loose/
+with redirector root://eoscms.cern.ch/
+[2024_Run2024G-Prompt-v1_bwdcb] signal model: bwdcb
+migrad status: -1, hesse status: 3
+eps_0 = 1.135e-03 +1.06e-05 0.00e+00 (sym: 1.06e-05)
+eps_1 = 6.036e-03 +3.56e-05 0.00e+00 (sym: 3.56e-05)
+eps_2 = 9.287e-03 +5.09e-05 0.00e+00 (sym: 5.09e-05)
+Elapsed time: 7671.5 s

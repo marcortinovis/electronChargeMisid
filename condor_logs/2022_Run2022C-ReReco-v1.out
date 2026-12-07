@@ -1,0 +1,103 @@
+------------------------------------------------
+Latinos framework loaded!
+Location: /afs/cern.ch/user/m/mcortino/private/ANALYSIS/electronChargeMisid
+------------------------------------------------
+
+  RooFitResult: minimized FCN value: -1.4068e+07, estimated distance to minimum: 3.82221
+                covariance matrix quality: Full, accurate covariance matrix
+                Status : MIGRAD=-1 HESSE=3 
+
+    Floating Parameter    FinalValue +/-  Error   
+  --------------------  --------------------------
+           N_bkg_os_r0    3.4189e+04 +/-  7.32e+02
+           N_bkg_os_r1    1.7499e+04 +/-  7.55e+02
+           N_bkg_os_r2    1.0720e+04 +/-  7.60e+02
+           N_bkg_os_r3    1.3302e+04 +/-  6.21e+02
+           N_bkg_os_r4    4.8444e+03 +/-  6.72e+02
+           N_bkg_os_r5    4.0955e+03 +/-  6.31e+02
+           N_bkg_os_r6    8.8647e+03 +/-  6.11e+02
+           N_bkg_os_r7    4.0594e+03 +/-  5.98e+02
+           N_bkg_os_r8    3.7537e+03 +/-  5.79e+02
+           N_bkg_ss_r0    2.3243e+02 +/-  6.21e+01
+           N_bkg_ss_r1    7.8204e+01 +/-  2.61e+01
+           N_bkg_ss_r2    1.6629e+01 +/-  1.76e+01
+           N_bkg_ss_r3    3.5089e+01 +/-  2.02e+01
+           N_bkg_ss_r4    4.2260e+01 +/-  4.32e+01
+           N_bkg_ss_r5    8.4141e+01 +/-  2.78e+01
+           N_bkg_ss_r6    1.8042e+01 +/-  1.90e+01
+           N_bkg_ss_r7    1.4344e+02 +/-  3.65e+01
+           N_bkg_ss_r8    1.6261e+02 +/-  3.44e+01
+              N_sig_r0    5.8440e+05 +/-  1.05e+03
+              N_sig_r1    2.1638e+05 +/-  8.81e+02
+              N_sig_r2    1.3656e+05 +/-  8.40e+02
+              N_sig_r3    2.0780e+05 +/-  7.63e+02
+              N_sig_r4    7.3031e+04 +/-  7.51e+02
+              N_sig_r5    5.2154e+04 +/-  6.72e+02
+              N_sig_r6    1.3288e+05 +/-  7.05e+02
+              N_sig_r7    5.4069e+04 +/-  6.47e+02
+              N_sig_r8    4.7923e+04 +/-  6.24e+02
+                 eps_0    9.1317e-04 +/-  5.84e-05
+                 eps_1    5.1209e-03 +/-  2.23e-04
+                 eps_2    8.6327e-03 +/-  2.28e-04
+              mu_os_r0    9.0524e+01 +/-  3.94e-03
+              mu_os_r1    9.0178e+01 +/-  9.34e-03
+              mu_os_r2    9.0069e+01 +/-  1.36e-02
+              mu_os_r3    9.0553e+01 +/-  8.34e-03
+              mu_os_r4    9.0308e+01 +/-  1.79e-02
+              mu_os_r5    9.0093e+01 +/-  2.23e-02
+              mu_os_r6    9.0508e+01 +/-  1.14e-02
+              mu_os_r7    9.0168e+01 +/-  2.22e-02
+              mu_os_r8    9.0008e+01 +/-  2.42e-02
+              mu_ss_r0    8.9935e+01 +/-  1.34e-01
+              mu_ss_r1    8.8922e+01 +/-  1.75e-01
+              mu_ss_r2    8.8458e+01 +/-  2.39e-01
+              mu_ss_r3    8.9695e+01 +/-  1.51e-01
+              mu_ss_r4    8.9399e+01 +/-  3.08e-01
+              mu_ss_r5    8.9235e+01 +/-  2.57e-01
+              mu_ss_r6    8.9371e+01 +/-  1.56e-01
+              mu_ss_r7    8.9266e+01 +/-  2.13e-01
+              mu_ss_r8    8.9634e+01 +/-  1.83e-01
+           sigma_os_r0    1.5651e+00 +/-  5.49e-03
+           sigma_os_r1    2.4514e+00 +/-  1.30e-02
+           sigma_os_r2    2.7653e+00 +/-  1.93e-02
+           sigma_os_r3    2.1883e+00 +/-  1.17e-02
+           sigma_os_r4    2.7366e+00 +/-  2.98e-02
+           sigma_os_r5    2.7911e+00 +/-  3.75e-02
+           sigma_os_r6    2.4194e+00 +/-  1.70e-02
+           sigma_os_r7    2.8006e+00 +/-  3.52e-02
+           sigma_os_r8    2.8167e+00 +/-  3.82e-02
+           sigma_ss_r0    2.3038e+00 +/-  1.84e-01
+           sigma_ss_r1    3.3666e+00 +/-  1.67e-01
+           sigma_ss_r2    4.1043e+00 +/-  2.02e-01
+           sigma_ss_r3    3.1366e+00 +/-  1.47e-01
+           sigma_ss_r4    3.4082e+00 +/-  2.71e-01
+           sigma_ss_r5    3.7025e+00 +/-  2.24e-01
+           sigma_ss_r6    3.1208e+00 +/-  1.49e-01
+           sigma_ss_r7    3.0386e+00 +/-  2.04e-01
+           sigma_ss_r8    2.8323e+00 +/-  1.92e-01
+             tau_os_r0    9.2358e-02 +/-  2.89e-03
+             tau_os_r1    1.2148e-01 +/-  6.12e-03
+             tau_os_r2    1.3107e-01 +/-  1.02e-02
+             tau_os_r3    9.6305e-02 +/-  6.23e-03
+             tau_os_r4    1.1834e-01 +/-  1.91e-02
+             tau_os_r5    1.2831e-01 +/-  2.24e-02
+             tau_os_r6    8.3946e-02 +/-  8.41e-03
+             tau_os_r7    1.3204e-01 +/-  2.17e-02
+             tau_os_r8    1.3524e-01 +/-  2.28e-02
+             tau_ss_r0    5.3516e-02 +/-  2.90e-02
+             tau_ss_r1    2.8893e-01 +/-  6.72e-02
+             tau_ss_r2    2.6484e-01 +/-  5.20e-01
+             tau_ss_r3    2.6487e-01 +/-  1.00e-01
+             tau_ss_r4    1.5566e-01 +/-  4.68e-01
+             tau_ss_r5    2.3757e-01 +/-  8.27e-02
+             tau_ss_r6    2.1212e-01 +/-  1.67e-01
+             tau_ss_r7    5.0355e-02 +/-  3.55e-02
+             tau_ss_r8    1.9375e-01 +/-  4.73e-02
+
+Need to query for files for folder /eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano/Run2022_ReReco_nAODv12_Full2022v12__old/DATAl2loose2022v12__l2loose/
+with redirector root://eoscms.cern.ch/
+migrad status: -1, hesse status: 3
+eps_0 = 9.132e-04 +5.84e-05 0.00e+00 (sym: 5.84e-05)
+eps_1 = 5.121e-03 +2.23e-04 0.00e+00 (sym: 2.23e-04)
+eps_2 = 8.633e-03 +2.28e-04 0.00e+00 (sym: 2.28e-04)
+Elapsed time: 411.4 s
