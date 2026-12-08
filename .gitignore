@@ -2,6 +2,13 @@ __pycache__
 
 **backup**
 
-data_fit_results/
+data_fit_results*
+
+condor_logs/
+
+mcortino.cc
 
 *.png
+
+temp_fit.py
+temp_save.py

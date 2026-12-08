@@ -8,7 +8,7 @@ import json, csv, sys, datetime
 ROOT.gROOT.SetBatch(True)   # canvases are saved, never displayed
 import subprocess
 
-from save_results import save_results
+from save_results import save_results, EPS_CSV_HEADER
 
 searchFiles = SearchFiles()
 redirector = 'root://eoscms.cern.ch/'
@@ -223,7 +223,7 @@ class JointFit:
         data = ROOT.RooDataSet.from_numpy(
             {"mll": np.asarray(self.data[sample, i], dtype=np.float64)}, [self.x], name=f"data_{tag}"
         )
-        nll = pdf.createNLL(data, ROOT.RooFit.Extended(True))
+        nll = pdf.createNLL(data, ROOT.RooFit.Extended(True), ROOT.RooFit.Offset("initial")) ###
 
         self.pdfs[sample, i] = pdf
         self.datasets[sample, i] = data
@@ -248,12 +248,30 @@ class JointFit:
         return ROOT.RooMinimizer(self.cost)
 
 
+def new_minimizer(fit, verbose, strategy=2):
+    m = fit.minuit()                 # a new RooMinimizer picks up the current set of floating parameters
+    m.setErrorLevel(0.5)
+    if not verbose:
+        m.setPrintLevel(-1)
+    m.setStrategy(strategy)
+    return m
+
+
+def freeze_shapes(fit):
+    """stage 2 of --two-stage: only N_sig, N_bkg and eps stay floating"""
+    for n, v in fit.pars.items():
+        base = fit.info[n][0]
+        if not (base in ("N_sig", "N_bkg") or base.startswith("eps")):
+            v.setConstant(True)
+
+
 
 
 # # # run # # #
 
 def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
-            tag="fit", outdir=None, meta=None, make_plots=True, signal="voigt"):
+            tag="fit", outdir=None, meta=None, make_plots=True, signal="voigt",
+            two_stage=False):
     meta = dict(meta or {})
     start_time = time.perf_counter()
     print(f"[{tag}] signal model: {signal}")
@@ -336,12 +354,24 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
         region_pairs=region_pairs,
         signal=signal,
     )
-    m = fit.minuit()
-    m.setErrorLevel(0.5) # not needed?
-    if not verbose:
-        m.setPrintLevel(-1)
+
+
+    stage1, stage1_status = None, None
+    if two_stage:
+        # stage 1: everything floats. It only has to put the shapes in the right place,
+        # so strategy 1 is enough (use 2 if you want to be extra careful)
+        m1 = new_minimizer(fit, verbose, strategy=1)
+        stage1_status = m1.migrad()
+        stage1 = {n: (v.getVal(), v.getError()) for n, v in fit.pars.items() if n.startswith("eps_")}
+        print(f"[{tag}] stage 1 migrad status: {stage1_status} (shapes only; result not used directly)")
+        del m1
+        # stage 2: freeze the shapes, float only N_sig, N_bkg, eps
+        freeze_shapes(fit)
+    m = new_minimizer(fit, verbose, strategy=2)
     migrad_status = m.migrad()
     hesse_status = m.hesse()
+
+
     minos_status = None
     print(f"migrad status: {migrad_status}, hesse status: {hesse_status}")
     if migrad_status == 0:
@@ -356,7 +386,26 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
 
     for name, v in fit.pars.items():
         if name.startswith("eps_"):
-            print(f"{name} = {v.getVal():.3e} +{v.getAsymErrorHi():.2e} {v.getAsymErrorLo():.2e} (sym: {v.getError():.2e})")
+            line = f"{name} = {v.getVal():.3e} +{v.getAsymErrorHi():.2e} {v.getAsymErrorLo():.2e} (sym: {v.getError():.2e})"
+            if stage1:
+                line += f"   [stage 1: {stage1[name][0]:.3e} +- {stage1[name][1]:.2e}]"
+            print(line)
+
+    def at_limit(v):
+        if v.isConstant():
+            return False
+        err = v.getError()
+        rng = v.getMax() - v.getMin()
+        tol = 1e-3 * (rng if rng < 1e29 else 1.0)
+        if err > 0:
+            tol = min(tol, 0.1 * err)
+        near_min = abs(v.getVal() - v.getMin()) < tol
+        near_max = v.getMax() < 1e29 and abs(v.getMax() - v.getVal()) < tol
+        return near_min or near_max
+
+    for n, v in fit.pars.items():
+        if at_limit(v):
+            print(f"at limit: {n} = {v.getVal():.4g} err={v.getError():.2g} range=({v.getMin():.3g}, {v.getMax():.3g})")
 
     elapsed = time.perf_counter() - start_time
     print(f"Elapsed time: {elapsed:.1f} s")
@@ -373,7 +422,8 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
             n_Z=int(mask_Z.sum()), n_selected=int(mask.sum()), n_outside_eta_bins=int((region < 0).sum()),
             migrad_status=migrad_status, hesse_status=hesse_status, minos_status=minos_status,
             elapsed_s=elapsed, root_version=ROOT.gROOT.GetVersion(),
-            date=datetime.datetime.now().isoformat(timespec="seconds"), argv=sys.argv)
+            date=datetime.datetime.now().isoformat(timespec="seconds"), argv=sys.argv,
+            two_stage=two_stage, stage1_status=stage1_status, stage1_eps=stage1,)
         save_results(fit, m, res, tag, outdir, meta, make_plots)
     return fit, m
 
@@ -396,6 +446,7 @@ def condor_submit(jobs, args):
     common = f"--outdir {outdir} --eta-edges {' '.join(str(e) for e in args.eta_edges)} --signal {args.signal}"
     if args.verbose:  common += " --verbose"
     if args.no_plots: common += " --no-plots"
+    if args.two_stage: common += " --two-stage"
 
     lines = [
         f"executable     = {wrapper}",
@@ -408,7 +459,7 @@ def condor_submit(jobs, args):
         "",
     ]
     for year, sd in jobs:
-        name = f"{year}_{sd}_{args.signal}"
+        name = f"{year}_{sd}_{args.signal}" + ("_2stage" if args.two_stage else "")
         lines += [
             f"arguments = --year {year} --run {sd} {common}",
             f"output    = {logdir}/{name}.out",
@@ -427,31 +478,36 @@ def condor_submit(jobs, args):
 
 def merge_eps_csv(outdir, out_name="summary_eps.csv"):
     """Merge the per-fit <tag>_eps.csv files of `outdir` into one table `outdir/out_name`.
-    Safe to re-run: the output itself is excluded from the inputs and is replaced atomically."""
-    import glob
+    - rows are sorted by (run, signal, param): the order must not depend on the file names, because
+      string-sorting them puts "2022EE_..." before "2022_..." ("E" < "_" in ASCII) and breaks run order;
+    - only files with exactly the current header (EPS_CSV_HEADER) are merged, older formats are skipped;
+    - safe to re-run: the output itself is excluded from the inputs and is replaced atomically."""
+    import glob, re
     paths = sorted(p for p in glob.glob(os.path.join(outdir, "*_eps.csv"))
                    if os.path.basename(p) != out_name)       # "summary_eps.csv" also matches *_eps.csv!
     if not paths:
         print(f"no *_eps.csv files found in {outdir}")
         return None
-    header, rows, skipped = None, [], []
+    rows, skipped = [], []
     for p in paths:
         with open(p, newline="") as fh:
             r = list(csv.reader(fh))
-        if len(r) < 2:                                       # header only / empty file
-            skipped.append((p, "no data rows"))
-            continue
-        if header is None:
-            header = r[0]
-        if r[0] != header:                                   # e.g. a file written by an older version of the code
+        if not r or r[0] != EPS_CSV_HEADER:                  # e.g. a file written by an older version of the code
             skipped.append((p, "different header"))
-            continue
-        rows += r[1:]
+        elif len(r) < 2:
+            skipped.append((p, "no data rows"))
+        else:
+            rows += r[1:]
+
+    ri, si, pi = (EPS_CSV_HEADER.index(c) for c in ("run", "signal", "param"))
+    natural = lambda s: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]   # eps_2 before eps_10
+    rows.sort(key=lambda r: (r[ri], r[si], natural(r[pi])))
+    
     out = os.path.join(outdir, out_name)
     tmp = out + ".tmp"
     with open(tmp, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(header)
+        w.writerow(EPS_CSV_HEADER)
         w.writerows(rows)
     os.replace(tmp, out)
     print(f"merged {len(paths) - len(skipped)} files, {len(rows)} rows -> {out}")
@@ -466,7 +522,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run data-driven charge mis-identification rate calculation")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--eta-edges", type=float, nargs="+", default=[0., 1., 1.5, 2.], help="|eta| bin edges, in increasing order")
-    parser.add_argument("--outdir", default="data_fit_results")
+    parser.add_argument("--outdir", default=None)
     parser.add_argument("--no-plots", action="store_true")
     parser.add_argument("--merge", action="store_true",
                         help="merge the per-fit <tag>_eps.csv files in --outdir into summary_eps.csv and exit (run after the jobs finish)")
@@ -481,7 +537,12 @@ if __name__ == "__main__":
     parser.add_argument("--memory", default="8GB")
     parser.add_argument("--setup", default="source /cvmfs/sft.cern.ch/lcg/views/LCG_109a/x86_64-el9-gcc13-opt/setup.sh",
                         help="shell line(s) that set up ROOT on the worker (use what you use interactively)")
+    parser.add_argument("--two-stage", action="store_true",
+                        help="fit in two stages: all parameters float, then shapes are frozen and only N_sig, N_bkg, eps float")
     args = parser.parse_args()
+
+    if args.outdir is None:
+        args.outdir = "data_fit_results" if not args.two_stage else  "data_fit_result_2stage"
 
     if not args.verbose:
         ROOT.RooMsgService.instance().setGlobalKillBelow(ROOT.RooFit.WARNING)
@@ -507,7 +568,8 @@ if __name__ == "__main__":
         sys.exit(0)
 
     # keep the default (voigt) tag unchanged so existing results are not renamed
-    tag_suffix = "" if args.signal == "voigt" else f"_{args.signal}"
+    tag_suffix = ("" if args.signal == "voigt" else f"_{args.signal}") + ("_2stage" if args.two_stage else "")
+
 
     for year, sd in jobs:
         files_dataRun = []
@@ -526,7 +588,8 @@ if __name__ == "__main__":
         try:
             run_fit(files_dataRun, eta_edges=args.eta_edges, verbose=args.verbose,
                     tag=f"{year}_{sd}{tag_suffix}", outdir=args.outdir, make_plots=not args.no_plots,
-                    signal=args.signal,
+                    signal=args.signal, two_stage=args.two_stage,
                     meta=dict(year=year, run=sd, data_reco=data[year]['dataReco'], data_steps=data[year]['dataSteps']))
+
         except ValueError as e:
             parser.error(str(e))

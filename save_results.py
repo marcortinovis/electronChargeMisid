@@ -3,7 +3,9 @@ import json
 import csv
 import numpy as np
 import ROOT
-
+# columns of the per-fit <tag>_eps.csv; the merge step in the fit script imports this same list
+EPS_CSV_HEADER = ["tag", "year", "run", "signal", "param", "eta_lo", "eta_hi", "value",
+                  "err_sym", "minos_hi", "minos_lo", "migrad", "hesse", "minos", "covQual", "edm", "minNll"]
 def _mat_to_np(mat):
     n = mat.GetNrows()
     return np.array([[mat(i, j) for j in range(n)] for i in range(n)])
@@ -155,13 +157,12 @@ def save_results(fit, m, res, tag, outdir, meta, make_plots=True):
     with open(base + ".json", "w") as fh:
         json.dump(out, fh, indent=1, default=float)
 
-    # ---- one CSV per fit (parallel condor jobs must not append to one shared file); merge afterwards, e.g.
-    #      pd.concat(pd.read_csv(f) for f in glob.glob(f"{outdir}/*_eps.csv"))
+    # ---- one CSV per fit (parallel condor jobs must not append to one shared file);
+    #      merge afterwards with:  python3 <fit script> --merge --outdir <outdir>
     path = base + "_eps.csv"
     with open(path, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["tag", "year", "run", "signal", "param", "eta_lo", "eta_hi", "value",
-                    "err_sym", "minos_hi", "minos_lo", "migrad", "hesse", "minos", "covQual", "edm", "minNll"])
+        w.writerow(EPS_CSV_HEADER)
         for name, d in params.items():
             if name.startswith("eps_"):
                 w.writerow([tag, meta.get("year"), meta.get("run"), meta.get("signal"), name,
