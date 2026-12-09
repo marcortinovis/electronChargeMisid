@@ -4,6 +4,8 @@ __pycache__
 
 data_fit_results*
 
+mc_flip_results*
+
 condor_logs/
 
 mcortino.cc

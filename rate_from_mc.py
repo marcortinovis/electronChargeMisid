@@ -9,7 +9,7 @@ ROOT.gROOT.SetBatch(True)   # canvases are saved, never displayed
 import subprocess
 from dataclasses import dataclass
 
-from save_results import save_mc_results, merge_flip_csv
+from save_results import save_mc_results, merge_eps_csv
 
 searchFiles = SearchFiles()
 redirector = 'root://eoscms.cern.ch/'
@@ -167,10 +167,9 @@ def pair_counts(arr, edges):
     ss = arr.flip[:, 0] ^ arr.flip[:, 1]
     n_pair = np.zeros((nb, nb), dtype=np.int64)
     n_ss = np.zeros((nb, nb), dtype=np.int64)
-    np.add.at(n_pair, (ix[ok], iy[ok]), 1)
-    np.add.at(n_ss, (ix[ok], iy[ok]), ss[ok].astype(np.int64))
-    return n_pair, n_ss
-
+    np.add.at(n_pair,   (ix[ok], iy[ok]), 1)
+    np.add.at(n_ss,     (ix[ok], iy[ok]), ss[ok].astype(np.int64))
+    return _symmetrize(n_pair), _symmetrize(n_ss)
 
 def recover_eps(P):
     """eps_i from the SS fractions P_ij = eps_i + eps_j - 2 eps_i eps_j.
@@ -201,7 +200,7 @@ def print_report(year, bins, n_double, n_events, eps, edges, tight_charge=0, var
     print(f"{year}, " + (f"tight charge >= {tight_charge}" if tight_charge else "no tight charge cut"))
     for b in bins:
         tc_str = "/".join(f"{v}:{c}" for v, c in b.tc_counts.items())
-        print(f"{b.lo:.1f} <= |eta| < {b.hi:.1f}:  flips = {b.n_flip} (tc {tc_str}),  "
+        print(f"{b.lo:.1f} <= {lab} < {b.hi:.1f}:  flips = {b.n_flip} (tc {tc_str}),  "
               f"electrons = {b.n_total},  rate = {b.rate:.4f}")
     frac = n_double / n_events if n_events else np.nan
     print(f"double charge-flip events: {n_double} / {n_events} = {frac:.4f}")
@@ -260,10 +259,10 @@ if __name__ == "__main__":
     outdir = args.outdir or "mc_flip_results"
 
     if args.merge:
-        merge_flip_csv(outdir)
+        merge_eps_csv(outdir)
         sys.exit(0)
 
-    var_suffix = "" if args.var == "eta" else f"_{args.var}"   # eta tags stay unchanged
+    var_suffix = f"_{args.var}"
     tc_suffix = f"_tc{args.tight_charge}" if args.tight_charge else ""
 
     years = list(MONTECARLO.keys()) if args.year is None else [args.year]

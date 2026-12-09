@@ -7,7 +7,7 @@ import ROOT
 EPS_CSV_HEADER = ["tag", "year", "run", "signal", "param", "eta_lo", "eta_hi", "value",
                   "err_sym", "minos_hi", "minos_lo", "migrad", "hesse", "minos", "covQual", "edm", "minNll"]
 # columns of the per-year MC <tag>_flip.csv (one row per |eta| bin)
-MC_CSV_HEADER = ["tag", "year", "tight_charge", "var_lo", "var_hi", "n_flip", "n_total",
+MC_CSV_HEADER = ["tag", "year", "variable", "tight_charge", "var_lo", "var_hi", "n_flip", "n_total",
                  "rate",] #"err_sym"]#, "ci_lo", "ci_hi"]
 # columns of the per-year MC <tag>_eps_mc.csv (one row per |eta| bin); param/eta_lo/eta_hi/value/err_sym
 # use the same names as EPS_CSV_HEADER so the MC truth can be joined with the fit results.
@@ -241,7 +241,7 @@ def save_mc_results(tag, outdir, meta, bins, n_double, n_events, eps=None):
     print(f"saved {path}")
 
     if eps is not None:
-        path_eps = base + "_eps_mc.csv"
+        path_eps = base + "_eps.csv"
         with open(path_eps, "w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(MC_EPS_CSV_HEADER)
@@ -251,30 +251,30 @@ def save_mc_results(tag, outdir, meta, bins, n_double, n_events, eps=None):
         print(f"saved {path_eps}")
     return path
 
-def merge_flip_csv(outdir, out_name="summary_flip.csv"):
-    """Merge the per-year <tag>_flip.csv files of `outdir` into one table `outdir/out_name`.
+def merge_eps_csv(outdir, out_name="summary_eps.csv"):
+    """Merge the per-year <tag>_eps.csv files of `outdir` into one table `outdir/out_name`.
     - rows are sorted by (year, tight_charge, eta_lo), independent of the file names;
     - only files with exactly the current header (MC_CSV_HEADER) are merged;
-    - safe to re-run: the output itself is excluded from the inputs (it also matches *_flip.csv!)
+    - safe to re-run: the output itself is excluded from the inputs (it also matches *_eps.csv!)
       and is replaced atomically."""
     import glob, re
-    paths = sorted(p for p in glob.glob(os.path.join(outdir, "*_flip.csv"))
+    paths = sorted(p for p in glob.glob(os.path.join(outdir, "*_eps.csv"))
                    if os.path.basename(p) != out_name)
     if not paths:
-        print(f"no *_flip.csv files found in {outdir}")
+        print(f"no *_eps.csv files found in {outdir}")
         return None
     rows, skipped = [], []
     for p in paths:
         with open(p, newline="") as fh:
             r = list(csv.reader(fh))
-        if not r or r[0] != MC_CSV_HEADER:
+        if not r or r[0] != MC_EPS_CSV_HEADER:
             skipped.append((p, "different header"))
         elif len(r) < 2:
             skipped.append((p, "no data rows"))
         else:
             rows += r[1:]
 
-    yi, vi, ti, ei = (MC_CSV_HEADER.index(c) for c in ("year", "variable", "tight_charge", "var_lo"))
+    yi, vi, ti, ei = (MC_EPS_CSV_HEADER.index(c) for c in ("year", "variable", "tight_charge", "var_lo"))
     natural = lambda s: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]   # "2022" before "2022EE"
     rows.sort(key=lambda r: (natural(r[yi]), r[vi], int(r[ti]), float(r[ei])))
 
@@ -282,7 +282,7 @@ def merge_flip_csv(outdir, out_name="summary_flip.csv"):
     tmp = out + ".tmp"
     with open(tmp, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(MC_CSV_HEADER)
+        w.writerow(MC_EPS_CSV_HEADER)
         w.writerows(rows)
     os.replace(tmp, out)
     print(f"merged {len(paths) - len(skipped)} files, {len(rows)} rows -> {out}")
