@@ -6,6 +6,15 @@ import ROOT
 # columns of the per-fit <tag>_eps.csv; the merge step in the fit script imports this same list
 EPS_CSV_HEADER = ["tag", "year", "run", "signal", "param", "eta_lo", "eta_hi", "value",
                   "err_sym", "minos_hi", "minos_lo", "migrad", "hesse", "minos", "covQual", "edm", "minNll"]
+# columns of the per-year MC <tag>_flip.csv (one row per |eta| bin)
+MC_CSV_HEADER = ["tag", "year", "tight_charge", "var_lo", "var_hi", "n_flip", "n_total",
+                 "rate",] #"err_sym"]#, "ci_lo", "ci_hi"]
+# columns of the per-year MC <tag>_eps_mc.csv (one row per |eta| bin); param/eta_lo/eta_hi/value/err_sym
+# use the same names as EPS_CSV_HEADER so the MC truth can be joined with the fit results.
+# The file name deliberately does NOT end in _eps.csv, so a glob for the fit CSVs never picks it up.
+MC_EPS_CSV_HEADER = ["tag", "year", "variable", "tight_charge", "param", "var_lo", "var_hi", "value"]# "err_sym"]
+
+
 def _mat_to_np(mat):
     n = mat.GetNrows()
     return np.array([[mat(i, j) for j in range(n)] for i in range(n)])
@@ -169,3 +178,114 @@ def save_results(fit, m, res, tag, outdir, meta, make_plots=True):
                             d["eta_lo"], d["eta_hi"], d["value"], d["error"], d["minos_hi"], d["minos_lo"],
                             meta.get("migrad_status"), meta.get("hesse_status"), meta.get("minos_status"),
                             fitinfo["covQual"], fitinfo["edm"], fitinfo["minNll"]])
+
+
+
+
+# ------------
+
+
+
+# def _clopper_pearson(n_pass, n_total, level=0.682689):
+#     """central Clopper-Pearson interval (default 68.3% = 1 sigma); (None, None) if n_total == 0.
+#     Unlike the symmetric binomial error, it stays meaningful when n_pass is 0 or very small
+#     (typical for the MC flip rate in the barrel)."""
+#     if n_total <= 0:
+#         return None, None
+#     lo = ROOT.TEfficiency.ClopperPearson(n_total, n_pass, level, False)
+#     hi = ROOT.TEfficiency.ClopperPearson(n_total, n_pass, level, True)
+#     return lo, hi
+
+
+def save_mc_results(tag, outdir, meta, bins, n_double, n_events, eps=None):
+    """Save the MC charge-flip rates of one year to <outdir>/<tag>_flip.{csv,json}
+    and, if `eps` is given, the eps values to <outdir>/<tag>_eps_mc.csv (and the "eps" key of the json).
+    `bins` is a list of objects with .lo .hi .n_flip .n_total .tc_counts (BinResult in the MC script).
+    `eps` is an object with .eps .err (nb,) and .n_pair .n_ss .P (nb, nb) (EpsResult in the MC script)."""
+    os.makedirs(outdir, exist_ok=True)
+    base = os.path.join(outdir, tag)
+
+    rows = []
+    for b in bins:
+        n, k = b.n_total, b.n_flip
+        rate = k / n if n > 0 else None
+        #err = float(np.sqrt(rate * (1 - rate) / n)) if n > 0 else None   # 0 if k == 0: use the CI then
+        #ci_lo, ci_hi = _clopper_pearson(k, n)
+        rows.append(dict(var_lo=b.lo, var_hi=b.hi, n_flip=k, n_total=n, rate=rate,
+                         flips_by_tight_charge={str(v): c for v, c in b.tc_counts.items()}))
+
+    double_flip = dict(n_double=n_double, n_events=n_events,
+                       fraction=(n_double / n_events if n_events else None))
+
+    eps_rows, pair_grid = [], None
+    if eps is not None:
+        edges = meta["edges"]
+        eps_rows = [dict(param=f"eps_{k}", var_lo=edges[k], var_hi=edges[k + 1],
+                         value=_fin(eps.eps[k])) # err_sym=_fin(eps.err[k]))
+                    for k in range(len(eps.eps))]
+        # grid indices are [|eta| bin of electron 0, |eta| bin of electron 1]
+        pair_grid = dict(n_pair=eps.n_pair.tolist(), n_ss=eps.n_ss.tolist(),
+                         ss_fraction=[[_fin(x) for x in row] for row in eps.P])
+
+    with open(base + "_flip.json", "w") as fh:
+        json.dump(dict(meta=meta, bins=rows, double_flip=double_flip, eps=eps_rows, pair_grid=pair_grid),
+                  fh, indent=1, default=float)
+
+    path = base + "_flip.csv"
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(MC_CSV_HEADER)
+        for r in rows:
+            w.writerow([tag, meta.get("year"), meta.get("variable"), meta.get("tight_charge"),
+                        r["var_lo"], r["var_hi"], r["n_flip"], r["n_total"], r["rate"]])
+    print(f"saved {path}")
+
+    if eps is not None:
+        path_eps = base + "_eps_mc.csv"
+        with open(path_eps, "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(MC_EPS_CSV_HEADER)
+            for r in eps_rows:
+                w.writerow([tag, meta.get("year"), meta.get("variable"), meta.get("tight_charge"),
+                            r["param"], r["var_lo"], r["var_hi"], r["value"]])
+        print(f"saved {path_eps}")
+    return path
+
+def merge_flip_csv(outdir, out_name="summary_flip.csv"):
+    """Merge the per-year <tag>_flip.csv files of `outdir` into one table `outdir/out_name`.
+    - rows are sorted by (year, tight_charge, eta_lo), independent of the file names;
+    - only files with exactly the current header (MC_CSV_HEADER) are merged;
+    - safe to re-run: the output itself is excluded from the inputs (it also matches *_flip.csv!)
+      and is replaced atomically."""
+    import glob, re
+    paths = sorted(p for p in glob.glob(os.path.join(outdir, "*_flip.csv"))
+                   if os.path.basename(p) != out_name)
+    if not paths:
+        print(f"no *_flip.csv files found in {outdir}")
+        return None
+    rows, skipped = [], []
+    for p in paths:
+        with open(p, newline="") as fh:
+            r = list(csv.reader(fh))
+        if not r or r[0] != MC_CSV_HEADER:
+            skipped.append((p, "different header"))
+        elif len(r) < 2:
+            skipped.append((p, "no data rows"))
+        else:
+            rows += r[1:]
+
+    yi, vi, ti, ei = (MC_CSV_HEADER.index(c) for c in ("year", "variable", "tight_charge", "var_lo"))
+    natural = lambda s: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]   # "2022" before "2022EE"
+    rows.sort(key=lambda r: (natural(r[yi]), r[vi], int(r[ti]), float(r[ei])))
+
+    out = os.path.join(outdir, out_name)
+    tmp = out + ".tmp"
+    with open(tmp, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(MC_CSV_HEADER)
+        w.writerows(rows)
+    os.replace(tmp, out)
+    print(f"merged {len(paths) - len(skipped)} files, {len(rows)} rows -> {out}")
+    for p, why in skipped:
+        print(f"  skipped {p}: {why}")
+    return out

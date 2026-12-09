@@ -26,7 +26,7 @@ treeBaseDir = '/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano'
 MZ = 91.1876      # GeV, PDG (fixed Breit-Wigner mean for the "bwdcb" signal)
 GAMMA_Z = 2.4955  # GeV, PDG
 lo, hi = 91.2 - 15, 91.2 + 15
-FIT_LO, FIT_HI = 80.2, 100.2   # fit range, must lie inside (lo, hi)
+FIT_LO, FIT_HI = lo, hi #80.2, 100.2   # fit range, must lie inside (lo, hi)
 SAMPLES = ("ss", "os")
 
 # signal models: "voigt" (default), "dcb" (double-sided Crystal Ball), "bwdcb" (Breit-Wigner (x) DCB, FFT convolution)
@@ -52,7 +52,7 @@ SHARING = {                      # R is gone, eps are named explicitly below
 LIMITS = {
     "N_sig": (0, None), "N_bkg": (0, None),
     "eps": (0, 0.5), "eps_a": (0, 0.5), "eps_b": (0, 0.5),
-    "mu": (80, 100), "dm": (-5, 5), "sigma": (0.1, 15), "tau": (0., 0.3),
+    "mu": (80, 100), "dm": (-5, 5), "sigma": (0.1, 15), "tau": (0., 0.3), ## tau (0., -)!
     "alpha_L": (0.1, 10), "alpha_R": (0.1, 10),
     "n_L": (1.01, 100),   "n_R": (1.01, 100),
 }
@@ -512,7 +512,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.outdir is None:
-        args.outdir = ("data_fit_results" if not args.two_stage else "data_fit_result_2stage") \
+        args.outdir = ("data_fit_results" if not args.two_stage else "data_fit_results_2stage") \
                       + (f"_tc{args.tight_charge}" if args.tight_charge else "")
 
     if not args.verbose:
