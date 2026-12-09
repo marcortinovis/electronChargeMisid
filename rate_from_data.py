@@ -19,50 +19,7 @@ def nanoGetSampleFiles(path, name):
     print('zero files found!', path, name)
   return  {name : _files}
 
-data = {
-    '2022'      : {
-        'dataReco': 'Run2022_ReReco_nAODv12_Full2022v12__old',
-        'dataSteps': 'DATAl2loose2022v12__l2loose',
-        'DataRun': [['C', 'Run2022C-ReReco-v1'], ['D', 'Run2022D-ReReco-v1']],
-        'DataSets': ['EGamma'], 
-    },
-    '2022EE'    : {
-        'dataReco': 'Run2022EE_Prompt_nAODv12_Full2022v12__old',
-        'dataSteps': 'DATAl2loose2022EEv12__l2loose',
-        'DataRun': [['E', 'Run2022E-Prompt-v1'], ['F', 'Run2022F-Prompt-v1'], ['G', 'Run2022G-Prompt-v1']],
-        'DataSets': ['EGamma'],
-    },
-    '2023'      : {
-        'dataReco': 'Run2023_Prompt_nAODv12_Full2023v12__old',
-        'dataSteps': 'DATAl2loose2023v12__l2loose',
-        'DataRun': [['Cv1', 'Run2023C-Prompt-v1'], ['Cv2', 'Run2023C-Prompt-v2'], ['Cv3', 'Run2023C-Prompt-v3'], ['Cv4', 'Run2023C-Prompt-v4']],
-        'DataSets': ['EGamma0', 'EGamma1'],
-    },
-    '2023BPix'  : {
-        'dataReco': 'Run2023BPix_Prompt_nAODv12_Full2023BPixv12__old',
-        'dataSteps': 'DATAl2loose2023BPixv12__l2loose',
-        'DataRun': [['Dv1', 'Run2023D-Prompt-v1'], ['Dv2', 'Run2023D-Prompt-v2']],
-        'DataSets': ['EGamma0', 'EGamma1'],
-    },
-    '2024'      : {
-        'dataReco': 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_EGamma__old', # specific for EGamma
-        'dataSteps': 'DATAl2loose2024v15__l2loose',
-        'DataRun': [['C', 'Run2024C-ReReco-v1'], ['D', 'Run2024D-ReReco-v1'], ['E', 'Run2024E-ReReco-v1'], ['F', 'Run2024F-Prompt-v1'], ['G', 'Run2024G-Prompt-v1'], ['H', 'Run2024H-Prompt-v1'], ['Iv1', 'Run2024I-Prompt-v1'], ['Iv2', 'Run2024I-Prompt-v2']],
-        'DataSets': ['EGamma0', 'EGamma1'],
-    },
-    '2025'      : {
-        'dataReco': 'Run2025_PromptCDEFG_nAODv15_Full2025v15_EGamma__old', # specific for EGamma
-        'dataSteps': 'DATAl2loose2025v15__l2loose',
-        'DataRun': [['C', 'Run2025C-Prompt-v1'], ['C', 'Run2025C-Prompt-v2'], ['D', 'Run2025D-Prompt-v1'], ['E', 'Run2025E-Prompt-v1'], ['F', 'Run2025F-Prompt-v1'], ['F', 'Run2025F-Prompt-v2'], ['G', 'Run2025G-Prompt-v1']],
-        'DataSets': ['EGamma0', 'EGamma1', 'EGamma2', 'EGamma3'],
-    },
-    '2026'      : {
-        'dataReco': 'Run2026_PromptBD_nAODv15_Full2026v15_EGamma__old', # specific for EGamma
-        'dataSteps': 'DATAl2loose2026v15__l2loose',
-        'DataRun': [['B', 'Run2026B-Prompt-v1'], ['D', 'Run2026D-Prompt-v1']],
-        'DataSets': ['EGamma0', 'EGamma1', 'EGamma2', 'EGamma3', 'EGamma4', 'EGamma5'],
-    },
-}
+from year_samples import DATA
 
 treeBaseDir = '/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano'
 
@@ -95,7 +52,7 @@ SHARING = {                      # R is gone, eps are named explicitly below
 LIMITS = {
     "N_sig": (0, None), "N_bkg": (0, None),
     "eps": (0, 0.5), "eps_a": (0, 0.5), "eps_b": (0, 0.5),
-    "mu": (80, 100), "dm": (-5, 5), "sigma": (0.1, 15), "tau": (-0.3, 0.3),
+    "mu": (80, 100), "dm": (-5, 5), "sigma": (0.1, 15), "tau": (0., 0.3),
     "alpha_L": (0.1, 10), "alpha_R": (0.1, 10),
     "n_L": (1.01, 100),   "n_R": (1.01, 100),
 }
@@ -271,10 +228,10 @@ def freeze_shapes(fit):
 
 def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
             tag="fit", outdir=None, meta=None, make_plots=True, signal="voigt",
-            two_stage=False):
+            two_stage=False, tight_charge=False):
     meta = dict(meta or {})
     start_time = time.perf_counter()
-    print(f"[{tag}] signal model: {signal}")
+    print(f"[{tag}] signal model: {signal}, tight charge cut: {tight_charge}")
 
     #files = [f"data_24H/nanoLatino_EGamma0_Run2024H-Prompt-v1__part{i}.root" for i in range(137+1)]
     # load
@@ -285,6 +242,7 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
         # ak.all(Electron_pt[:, :2] > 20, axis=-1)   (True if there are no electrons)
         .Define("mask_pt", "(Electron_pt.size() < 1 || Electron_pt[0] > 20) && (Electron_pt.size() < 2 || Electron_pt[1] > 20)")
         # ak.sum(Electron_charge, axis=-1) != 0
+        .Define("mask_tc", "(Electron_tightCharge.size() < 1 || Electron_tightCharge[0] == 2) && (Electron_tightCharge.size() < 2 || Electron_tightCharge[1] == 2)")
         .Define("ss", "ROOT::VecOps::Sum(Electron_charge) != 0")
         # abs(Electron_eta) of the first two electrons
         .Define("abs_eta0", "Electron_eta.size() > 0 ? std::abs(Electron_eta[0]) : -1.f")
@@ -292,10 +250,11 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
     )
 
 
-    cols = df.AsNumpy(["nElectron", "mll", "mask_pt", "ss", "abs_eta0", "abs_eta1"])
+    cols = df.AsNumpy(["nElectron", "mll", "mask_pt", "mask_tc", "ss", "abs_eta0", "abs_eta1"])
     nElectron = cols["nElectron"]
     mll = cols["mll"]
     mask_pt = cols["mask_pt"]
+    mask_tc = cols["mask_tc"]
     ss_all = cols["ss"]
 
 
@@ -304,10 +263,13 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
     mask_2e = nElectron == 2
     mask_Z = abs(mll - 91.2) < 15.
     mask = mask_2e & mask_pt & mask_Z
+    if tight_charge:
+        mask = mask & mask_tc
 
     if verbose:
         print("mask_2e (len, sum): ", len(mask_2e), np.sum(mask_2e))
         print("mask_pt (len, sum): ", len(mask_pt), np.sum(mask_pt))
+        print("mask_tc (len, sum): ", len(mask_tc), np.sum(mask_tc))
         print("mask_Z (len, sum): ",  len(mask_Z),  np.sum(mask_Z))
         print("mask (len, sum): ",    len(mask),    np.sum(mask))
 
@@ -423,7 +385,8 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
             migrad_status=migrad_status, hesse_status=hesse_status, minos_status=minos_status,
             elapsed_s=elapsed, root_version=ROOT.gROOT.GetVersion(),
             date=datetime.datetime.now().isoformat(timespec="seconds"), argv=sys.argv,
-            two_stage=two_stage, stage1_status=stage1_status, stage1_eps=stage1,)
+            two_stage=two_stage, tight_charge=tight_charge, n_tc=int(mask_tc.sum()),
+            stage1_status=stage1_status, stage1_eps=stage1,)
         save_results(fit, m, res, tag, outdir, meta, make_plots)
     return fit, m
 
@@ -447,6 +410,7 @@ def condor_submit(jobs, args):
     if args.verbose:  common += " --verbose"
     if args.no_plots: common += " --no-plots"
     if args.two_stage: common += " --two-stage"
+    if args.tight_charge: common += " --tight-charge"
 
     lines = [
         f"executable     = {wrapper}",
@@ -459,7 +423,7 @@ def condor_submit(jobs, args):
         "",
     ]
     for year, sd in jobs:
-        name = f"{year}_{sd}_{args.signal}" + ("_2stage" if args.two_stage else "")
+        name = f"{year}_{sd}_{args.signal}" + ("_2stage" if args.two_stage else "") + ("_tightcharge" if args.tight_charge else "")
         lines += [
             f"arguments = --year {year} --run {sd} {common}",
             f"output    = {logdir}/{name}.out",
@@ -539,10 +503,13 @@ if __name__ == "__main__":
                         help="shell line(s) that set up ROOT on the worker (use what you use interactively)")
     parser.add_argument("--two-stage", action="store_true",
                         help="fit in two stages: all parameters float, then shapes are frozen and only N_sig, N_bkg, eps float")
+    parser.add_argument("--tight-charge", action="store_true",
+                        help="require Electron_tightCharge == 2 for both electrons")
     args = parser.parse_args()
 
     if args.outdir is None:
-        args.outdir = "data_fit_results" if not args.two_stage else  "data_fit_result_2stage"
+        args.outdir = ("data_fit_results" if not args.two_stage else "data_fit_results_2stage") \
+                      + ("_tightcharge" if args.tight_charge else "")
 
     if not args.verbose:
         ROOT.RooMsgService.instance().setGlobalKillBelow(ROOT.RooFit.WARNING)
@@ -558,7 +525,7 @@ if __name__ == "__main__":
 
 
     # list of (year, run) to process
-    jobs = [(year, sd) for year in data for _, sd in data[year]['DataRun']
+    jobs = [(year, sd) for year in DATA for _, sd in DATA[year]['DataRun']
             if (args.year is None or year == args.year) and (args.run is None or sd == args.run)]
     if not jobs:
         parser.error("no (year, run) matches --year/--run")
@@ -567,15 +534,16 @@ if __name__ == "__main__":
         condor_submit(jobs, args)
         sys.exit(0)
 
-    # keep the default (voigt) tag unchanged so existing results are not renamed
-    tag_suffix = ("" if args.signal == "voigt" else f"_{args.signal}") + ("_2stage" if args.two_stage else "")
+    tag_suffix = ("" if args.signal == "voigt" else f"_{args.signal}") \
+                 + ("_2stage" if args.two_stage else "") \
+                 + ("_tightcharge" if args.tight_charge else "")
 
 
     for year, sd in jobs:
         files_dataRun = []
-        for pd in data[year]['DataSets']:
+        for pd in DATA[year]['DataSets']:
             files = nanoGetSampleFiles(
-                os.path.join(treeBaseDir, data[year]['dataReco'], data[year]['dataSteps']),
+                os.path.join(treeBaseDir, DATA[year]['dataReco'], DATA[year]['dataSteps']),
                 pd + '_' + sd
             )
             if len(list(files.keys())) != 1:
@@ -588,8 +556,8 @@ if __name__ == "__main__":
         try:
             run_fit(files_dataRun, eta_edges=args.eta_edges, verbose=args.verbose,
                     tag=f"{year}_{sd}{tag_suffix}", outdir=args.outdir, make_plots=not args.no_plots,
-                    signal=args.signal, two_stage=args.two_stage,
-                    meta=dict(year=year, run=sd, data_reco=data[year]['dataReco'], data_steps=data[year]['dataSteps']))
+                    signal=args.signal, two_stage=args.two_stage, tight_charge=args.tight_charge,
+                    meta=dict(year=year, run=sd, data_reco=DATA[year]['dataReco'], data_steps=DATA[year]['dataSteps']))
 
         except ValueError as e:
             parser.error(str(e))
