@@ -228,10 +228,11 @@ def freeze_shapes(fit):
 
 def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
             tag="fit", outdir=None, meta=None, make_plots=True, signal="voigt",
-            two_stage=False, tight_charge=False):
+            two_stage=False, tight_charge=0):
     meta = dict(meta or {})
     start_time = time.perf_counter()
-    print(f"[{tag}] signal model: {signal}, tight charge cut: {tight_charge}")
+    print(f"[{tag}] signal model: {signal}, tight charge >= {tight_charge}" if tight_charge
+          else f"[{tag}] signal model: {signal}, no tight charge cut")
 
     #files = [f"data_24H/nanoLatino_EGamma0_Run2024H-Prompt-v1__part{i}.root" for i in range(137+1)]
     # load
@@ -242,7 +243,7 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
         # ak.all(Electron_pt[:, :2] > 20, axis=-1)   (True if there are no electrons)
         .Define("mask_pt", "(Electron_pt.size() < 1 || Electron_pt[0] > 20) && (Electron_pt.size() < 2 || Electron_pt[1] > 20)")
         # ak.sum(Electron_charge, axis=-1) != 0
-        .Define("mask_tc", "(Electron_tightCharge.size() < 1 || Electron_tightCharge[0] == 2) && (Electron_tightCharge.size() < 2 || Electron_tightCharge[1] == 2)")
+        .Define("mask_tc", f"(Electron_tightCharge.size() < 1 || Electron_tightCharge[0] >= {int(tight_charge)}) && (Electron_tightCharge.size() < 2 || Electron_tightCharge[1] >= {int(tight_charge)})")
         .Define("ss", "ROOT::VecOps::Sum(Electron_charge) != 0")
         # abs(Electron_eta) of the first two electrons
         .Define("abs_eta0", "Electron_eta.size() > 0 ? std::abs(Electron_eta[0]) : -1.f")
@@ -263,7 +264,7 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
     mask_2e = nElectron == 2
     mask_Z = abs(mll - 91.2) < 15.
     mask = mask_2e & mask_pt & mask_Z
-    if tight_charge:
+    if tight_charge > 0:
         mask = mask & mask_tc
 
     if verbose:
@@ -410,7 +411,7 @@ def condor_submit(jobs, args):
     if args.verbose:  common += " --verbose"
     if args.no_plots: common += " --no-plots"
     if args.two_stage: common += " --two-stage"
-    if args.tight_charge: common += " --tight-charge"
+    if args.tight_charge: common += f" --tight-charge {args.tight_charge}"
 
     lines = [
         f"executable     = {wrapper}",
@@ -423,7 +424,8 @@ def condor_submit(jobs, args):
         "",
     ]
     for year, sd in jobs:
-        name = f"{year}_{sd}_{args.signal}" + ("_2stage" if args.two_stage else "") + ("_tightcharge" if args.tight_charge else "")
+        name = f"{year}_{sd}_{args.signal}" + ("_2stage" if args.two_stage else "") \
+               + (f"_tc{args.tight_charge}" if args.tight_charge else "")
         lines += [
             f"arguments = --year {year} --run {sd} {common}",
             f"output    = {logdir}/{name}.out",
@@ -503,13 +505,15 @@ if __name__ == "__main__":
                         help="shell line(s) that set up ROOT on the worker (use what you use interactively)")
     parser.add_argument("--two-stage", action="store_true",
                         help="fit in two stages: all parameters float, then shapes are frozen and only N_sig, N_bkg, eps float")
-    parser.add_argument("--tight-charge", action="store_true",
-                        help="require Electron_tightCharge == 2 for both electrons")
+    parser.add_argument("--tight-charge", nargs="?", const=2, default=0, type=int, choices=[0, 1, 2],
+                        metavar="{0,1,2}",
+                        help="require Electron_tightCharge >= N for both electrons. "
+                             "Not passed: 0 (no cut). Passed without value: 2. Passed with a value: that value")
     args = parser.parse_args()
 
     if args.outdir is None:
-        args.outdir = ("data_fit_results" if not args.two_stage else "data_fit_results_2stage") \
-                      + ("_tightcharge" if args.tight_charge else "")
+        args.outdir = ("data_fit_results" if not args.two_stage else "data_fit_result_2stage") \
+                      + (f"_tc{args.tight_charge}" if args.tight_charge else "")
 
     if not args.verbose:
         ROOT.RooMsgService.instance().setGlobalKillBelow(ROOT.RooFit.WARNING)
@@ -536,7 +540,7 @@ if __name__ == "__main__":
 
     tag_suffix = ("" if args.signal == "voigt" else f"_{args.signal}") \
                  + ("_2stage" if args.two_stage else "") \
-                 + ("_tightcharge" if args.tight_charge else "")
+                 + (f"_tc{args.tight_charge}" if args.tight_charge else "")
 
 
     for year, sd in jobs:
