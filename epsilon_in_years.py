@@ -1,9 +1,14 @@
 import sys
 import pandas as pd
+import argparse
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
 
-IN_CSV = './data_fit_results/summary_eps.csv'
+parser = argparse.ArgumentParser(description="Plot data-driven electron charge misidentification rates along the eras")
+parser.add_argument("--resdir", default='data_fit_results', help="results directory to plot (default: data_fit_results)")
+args = parser.parse_args()
+
+IN_CSV = f'./{args.resdir}/summary_eps.csv'
 SIGNALS = ['voigt', 'dcb', 'bwdcb']
 COLORS = dict(zip(SIGNALS, ['indianred', 'cornflowerblue', 'darkseagreen']))   # color = signal
 MARKERS = ['o', 's', '^', 'v', 'D', 'P']                                       # marker = parameter
@@ -53,7 +58,7 @@ leg1 = ax.legend(handles=sig_handles, title='signal', loc='upper left')
 ax.add_artist(leg1)
 ax.legend(handles=par_handles, title='param', loc='upper right')
 
-fig.savefig('eps_vs_run_all.png', bbox_inches='tight')
+fig.savefig(f'./{args.resdir}/eps_vs_run_all.png', bbox_inches='tight')
 plt.close(fig)
 
 # ---------- individual plots: one per signal ----------
@@ -64,5 +69,5 @@ for s in signals:
     ax.legend(title='param', labels=params,
               handles=[Line2D([], [], color=COLORS[s], ls='-', marker=pmarker[p], ms=MS + 2)
                        for p in params])
-    fig.savefig(f'eps_vs_run_{s}.png', bbox_inches='tight')
+    fig.savefig(f'./{args.resdir}/eps_vs_run_{s}.png', bbox_inches='tight')
     plt.close(fig)

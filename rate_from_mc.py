@@ -33,7 +33,7 @@ VARIABLES = {
     "eta": dict(expr="std::abs(Electron_eta[{i}])", label="|eta|",
                 default=[0., 1., 1.5, 2.]),
     "pt":  dict(expr="Electron_pt[{i}]", label="pT",
-                default=[20., 35., 50., 200.]),   # 3 bins; electrons above the last edge are dropped
+                default=[20., 30., 40., 50., 60., 70., 80., 90., 100., 200.]),   # 3 bins; electrons above the last edge are dropped
 }
 
 

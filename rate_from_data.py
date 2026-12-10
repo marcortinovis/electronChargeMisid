@@ -228,7 +228,7 @@ def freeze_shapes(fit):
 
 def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
             tag="fit", outdir=None, meta=None, make_plots=True, signal="voigt",
-            two_stage=False, tight_charge=0):
+            two_stage=False, tight_charge=0, dump_only=False):
     meta = dict(meta or {})
     start_time = time.perf_counter()
     print(f"[{tag}] signal model: {signal}, tight charge >= {tight_charge}" if tight_charge
@@ -248,10 +248,13 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
         # abs(Electron_eta) of the first two electrons
         .Define("abs_eta0", "Electron_eta.size() > 0 ? std::abs(Electron_eta[0]) : -1.f")
         .Define("abs_eta1", "Electron_eta.size() > 1 ? std::abs(Electron_eta[1]) : -1.f")
+        # pT of the first two electrons
+        .Define("ele_pt0", "Electron_pt.size() > 0 ? Electron_pt[0] : -1.f")
+        .Define("ele_pt1", "Electron_pt.size() > 1 ? Electron_pt[1] : -1.f")
     )
 
 
-    cols = df.AsNumpy(["nElectron", "mll", "mask_pt", "mask_tc", "ss", "abs_eta0", "abs_eta1"])
+    cols = df.AsNumpy(["nElectron", "mll", "mask_pt", "mask_tc", "ss", "abs_eta0", "abs_eta1", "ele_pt0", "ele_pt1"])
     nElectron = cols["nElectron"]
     mll = cols["mll"]
     mask_pt = cols["mask_pt"]
@@ -303,7 +306,14 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
         os.makedirs(outdir, exist_ok=True)
         np.savez_compressed(os.path.join(outdir, f"{tag}_events.npz"),
                             mll=mll[mask], region=region, ss=ss,
-                            abs_eta0=x_eta, abs_eta1=y_eta, eta_edges=np.array(eta_edges))
+                            abs_eta0=x_eta, abs_eta1=y_eta, eta_edges=np.array(eta_edges),
+                            ele_pt0=cols["ele_pt0"][mask], ele_pt1=cols["ele_pt1"][mask], tight_charge=tight_charge)
+
+    if dump_only:
+        if not outdir:
+            raise ValueError("--dump-only needs an output directory")
+        print(f"[{tag}] events written to {outdir}/{tag}_events.npz (--dump-only, no fit)")
+        return None, None
 
 
     # # # joint fit # # #
@@ -412,6 +422,7 @@ def condor_submit(jobs, args):
     if args.no_plots: common += " --no-plots"
     if args.two_stage: common += " --two-stage"
     if args.tight_charge: common += f" --tight-charge {args.tight_charge}"
+    if args.dump_only: common += " --dump-only"
 
     lines = [
         f"executable     = {wrapper}",
@@ -509,6 +520,8 @@ if __name__ == "__main__":
                         metavar="{0,1,2}",
                         help="require Electron_tightCharge >= N for both electrons. "
                              "Not passed: 0 (no cut). Passed without value: 2. Passed with a value: that value")
+    parser.add_argument("--dump-only", action="store_true",
+                        help="only write the <tag>_events.npz files ... and skip the fit")
     args = parser.parse_args()
 
     if args.outdir is None:
@@ -538,7 +551,7 @@ if __name__ == "__main__":
         condor_submit(jobs, args)
         sys.exit(0)
 
-    tag_suffix = ("" if args.signal == "voigt" else f"_{args.signal}") \
+    tag_suffix = (f"_{args.signal}") \
                  + ("_2stage" if args.two_stage else "") \
                  + (f"_tc{args.tight_charge}" if args.tight_charge else "")
 
@@ -561,6 +574,7 @@ if __name__ == "__main__":
             run_fit(files_dataRun, eta_edges=args.eta_edges, verbose=args.verbose,
                     tag=f"{year}_{sd}{tag_suffix}", outdir=args.outdir, make_plots=not args.no_plots,
                     signal=args.signal, two_stage=args.two_stage, tight_charge=args.tight_charge,
+                    dump_only=args.dump_only,
                     meta=dict(year=year, run=sd, data_reco=DATA[year]['dataReco'], data_steps=DATA[year]['dataSteps']))
 
         except ValueError as e:
