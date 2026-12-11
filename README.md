@@ -55,7 +55,7 @@ Module for plotting mc counting results, called by `rate_from_mc_flip.py`.
 
 `variables.py`
 
-Helper for `mc_plotting.py`.
+Module declaring the variables for `rate_from_mc_flip.py` and `mc_plotting.py`.
 <br><br>
 
 ___
@@ -68,5 +68,5 @@ Plots the misidentification rates as a function of time, using the results from 
 
 `pt_trend.py`
 
-Module to save and plot the $p_T$ dependence inside the $|\eta|$ 2D bins.
+Module to save and plot the $p_T$ dependence inside the $|\eta|$ 2D bins from the fit results.
 <br><br>
