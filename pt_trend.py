@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 pT dependence of the same-sign fraction in every 2D (|eta|, |eta|) bin of the Z->ee pair,
-from the <tag>_events.npz files written by rate_from_data.py (use --dump-only to make them without fitting).
+from the <tag>_events.npz files written by rate_from_fit.py (use --dump-only to make them without fitting).
 
 The figure is an nb x nb grid. Panel (row i, column j) holds the events with one electron in |eta| bin i
 and the other in |eta| bin j, and shows f_SS = n_SS / n against the pT of the electron in bin i (the row's bin).
@@ -33,8 +33,8 @@ def load(paths):
     for p in paths:
         d = np.load(p)
         if "ele_pt0" not in d.files:
-            sys.exit(f"{p} has no pT: it was written by an older version of rate_from_data.py.\n"
-                     f"Regenerate it with:  python3 rate_from_data.py --dump-only ...")
+            sys.exit(f"{p} has no pT: it was written by an older version of rate_from_fit.py.\n"
+                     f"Regenerate it with:  python3 rate_from_fit.py --dump-only ...")
         e = d["eta_edges"]
         if edges is None:
             edges = e
@@ -63,7 +63,8 @@ def main():
     ap.add_argument("--pt-edges", type=float, nargs="+", default=[20, 30, 40, 50, 60, 100])
     ap.add_argument("--window", type=float, default=10.0, help="keep |mll - 91.2| < WINDOW GeV (default 10)")
     ap.add_argument("--min-total", type=int, default=50, help="skip pT bins with fewer events (default 50)")
-    ap.add_argument("--out", default="pt_trend.png")
+    ap.add_argument("--outdir", default="pt_trend_from_fit")
+    ap.add_argument("--tag", required=True, help="tag for results, used in the filename of the csv and the png summaries")
     a = ap.parse_args()
 
     d, eta_edges = load(a.npz)
@@ -129,13 +130,14 @@ def main():
     fig.suptitle(f"same-sign fraction vs pT of the electron in the row's |η| bin "
                  f"(diagonal: softer / harder), |mll − 91.2| < {a.window:g} GeV", fontsize=10)
     fig.tight_layout()
-    fig.savefig(a.out, dpi=130, bbox_inches="tight")
-    csv_path = os.path.splitext(a.out)[0] + ".csv"
+    figname = os.path.join(a.outdir, f"{a.tag}_pt_trend.png")
+    fig.savefig(figname, dpi=130, bbox_inches="tight")
+    csv_path = os.path.join(a.outdir, f"{a.tag}_pt_trend.csv")
     with open(csv_path, "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["eta_row", "eta_col", "pt_of", "pt_lo", "pt_hi", "n", "n_ss", "f_ss", "f_lo", "f_hi"])
         w.writerows(rows)
-    print(f"\nwrote {a.out} and {csv_path}")
+    print(f"\nwrote {figname} and {csv_path}")
 
 if __name__ == "__main__":
     main()
