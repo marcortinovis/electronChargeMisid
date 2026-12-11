@@ -7,6 +7,7 @@ import sys
 import subprocess
 
 from fit_core import run_fit, merge_eps_csv, SIGNALS
+from fit_plotting import plot_fit_summary
 
 searchFiles = SearchFiles()
 redirector = 'root://eoscms.cern.ch/'
@@ -84,7 +85,7 @@ if __name__ == "__main__":
     parser.add_argument("--outdir", default=None)
     parser.add_argument("--no-plots", action="store_true")
     parser.add_argument("--merge", action="store_true",
-                        help="merge the per-fit <tag>_eps.csv files in --outdir into summary_eps.csv and exit (run after the jobs finish)")
+                        help="merge the per-fit <tag>_eps.csv files in --outdir into summary_eps.csv, plot it (unless --no-plots) and exit (run after the jobs finish)")
     parser.add_argument("--signal", choices=SIGNALS, default="voigt",
                         help="signal shape: voigt, dcb (double-sided Crystal Ball), bwdcb (Breit-Wigner x DCB, FFT convolution)")
     parser.add_argument("--year", default=None, help="only this year (e.g. 2024)")
@@ -133,7 +134,9 @@ if __name__ == "__main__":
                         + (f"_tc{args.tight_charge}" if args.tight_charge else "")
 
         if args.merge:
-            merge_eps_csv(args.outdir)
+            out = merge_eps_csv(args.outdir)
+            if out and not args.no_plots:
+                plot_fit_summary(out)
             sys.exit(0)
 
         # list of (year, run) to process
@@ -181,7 +184,9 @@ if __name__ == "__main__":
                         + (f"_tc{args.tight_charge}" if args.tight_charge else "")
 
         if args.merge:
-            merge_eps_csv(args.outdir)
+            out = merge_eps_csv(args.outdir)
+            if out and not args.no_plots:
+                plot_fit_summary(out)
             sys.exit(0)
 
         if args.year is not None and args.year not in SAMP:
