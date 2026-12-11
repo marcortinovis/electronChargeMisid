@@ -21,7 +21,7 @@ Is based on `fit_core.py`. Fits the specified samples: `--samples DATA` or `--sa
 
 `rate_from_mc_flip.py`
 
-Computes the charge misidentification rate from MC using GEN level info. Uses either $\left|\eta\right|$ bins or $p_T$ bins. Can be submitted as HTCondor jobs.
+Computes the charge misidentification rate from MC using GEN level info. Uses either $\left|\eta\right|$ bins or $p_T$ bins.
 <br><br>
 
 
