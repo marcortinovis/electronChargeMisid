@@ -1,11 +1,15 @@
 # Electron Charge Misidentification Rate
-## an attempt in estimiation
 
 `lib` and `setup.sh`
 
 Mutuated from [latinoRDF](https://github.com/latinos/plotsConfigurationsRDF/). `setup.sh` needs to be called before running the fits.
 <br><br>
 
+`year_samples.py`
+Module to list all the DATA and MC samples considered.
+<br><br>
+
+___
 
 `fit_core.py`
 
@@ -19,19 +23,46 @@ Is based on `fit_core.py`. Fits the specified samples: `--samples DATA` or `--sa
 <br><br>
 
 
+`fit_plotting.py`
+
+Module for plotting fit results, called by `rate_from_fit.py` when results are merged and summarized (`--merge`).
+<br><br>
+
+___
+
 `rate_from_mc_flip.py`
 
 Computes the charge misidentification rate from MC using GEN level info. Uses either $\left|\eta\right|$ bins or $p_T$ bins.
 <br><br>
 
 
+`mc_plotting.py`
+
+Module for plotting mc counting results, called by `rate_from_mc_flip.py`.
+<br><br>
+
+
+`variables.py`
+
+Helper for `mc_plotting.py`.
+<br><br>
+
+___
+
 `save_results.py`
 
 Module for saving and plotting functions, used by `fit_core.py` and `rate_from_mc_flip.py`.
 <br><br>
 
+___
 
 `epsilon_in_years.py`
 
 Plots the misidentification rates as a function of time, using the results from `rate_from_fit.py` and `rate_from_mc_flip.py`.
+<br><br>
+
+
+`pt_trend.py`
+
+Module to save and plot the $p_T$ dependence inside the $|\eta|$ 2D bins.
 <br><br>
