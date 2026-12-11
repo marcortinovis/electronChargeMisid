@@ -2,15 +2,18 @@ __pycache__
 
 **backup**
 
-data_fit_results*
-
-mc_flip_results*
+data_fit*
+mc_fit*
+mc_flip*
+eps_in_years*
 
 condor_logs/
 
 mcortino.cc
 
 *.png
+*.csv
 
 temp_fit.py
 temp_save.py
+temp_years.py

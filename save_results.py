@@ -12,7 +12,7 @@ MC_CSV_HEADER = ["tag", "year", "variable", "tight_charge", "var_lo", "var_hi", 
 # columns of the per-year MC <tag>_eps_mc.csv (one row per |eta| bin); param/eta_lo/eta_hi/value/err_sym
 # use the same names as EPS_CSV_HEADER so the MC truth can be joined with the fit results.
 # The file name deliberately does NOT end in _eps.csv, so a glob for the fit CSVs never picks it up.
-MC_EPS_CSV_HEADER = ["tag", "year", "variable", "tight_charge", "param", "var_lo", "var_hi", "value"]# "err_sym"]
+MC_EPS_CSV_HEADER = ["tag", "year", "variable", "tight_charge", "param", "var_lo", "var_hi", "value", "err_sym"]
 
 
 def _mat_to_np(mat):
@@ -221,8 +221,8 @@ def save_mc_results(tag, outdir, meta, bins, n_double, n_events, eps=None):
     if eps is not None:
         edges = meta["edges"]
         eps_rows = [dict(param=f"eps_{k}", var_lo=edges[k], var_hi=edges[k + 1],
-                         value=_fin(eps.eps[k])) # err_sym=_fin(eps.err[k]))
-                    for k in range(len(eps.eps))]
+                 value=_fin(eps.eps[k]), err_sym=_fin(eps.err[k]))
+            for k in range(len(eps.eps))]
         # grid indices are [|eta| bin of electron 0, |eta| bin of electron 1]
         pair_grid = dict(n_pair=eps.n_pair.tolist(), n_ss=eps.n_ss.tolist(),
                          ss_fraction=[[_fin(x) for x in row] for row in eps.P])
@@ -241,27 +241,27 @@ def save_mc_results(tag, outdir, meta, bins, n_double, n_events, eps=None):
     print(f"saved {path}")
 
     if eps is not None:
-        path_eps = base + "_eps.csv"
+        path_eps = base + "_eps_mc.csv"
         with open(path_eps, "w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(MC_EPS_CSV_HEADER)
             for r in eps_rows:
                 w.writerow([tag, meta.get("year"), meta.get("variable"), meta.get("tight_charge"),
-                            r["param"], r["var_lo"], r["var_hi"], r["value"]])
+                            r["param"], r["var_lo"], r["var_hi"], r["value"], r["err_sym"]])
         print(f"saved {path_eps}")
     return path
 
-def merge_eps_csv(outdir, out_name="summary_eps.csv"):
-    """Merge the per-year <tag>_eps.csv files of `outdir` into one table `outdir/out_name`.
-    - rows are sorted by (year, tight_charge, eta_lo), independent of the file names;
-    - only files with exactly the current header (MC_CSV_HEADER) are merged;
-    - safe to re-run: the output itself is excluded from the inputs (it also matches *_eps.csv!)
-      and is replaced atomically."""
+def merge_eps_csv(outdir, out_name="summary_eps_mc.csv"):
+    """Merge the per-year <tag>_eps_mc.csv files of `outdir` into one table `outdir/out_name`.
+    - rows are sorted by (year, variable, tight_charge, var_lo), independent of the file names;
+    - only files with exactly the current header (MC_EPS_CSV_HEADER) are merged;
+    - safe to re-run: the output itself is excluded from the inputs (it also matches *_eps_mc.csv!)
+    and is replaced atomically."""
     import glob, re
-    paths = sorted(p for p in glob.glob(os.path.join(outdir, "*_eps.csv"))
-                   if os.path.basename(p) != out_name)
+    paths = sorted(p for p in glob.glob(os.path.join(outdir, "*_eps_mc.csv"))
+               if os.path.basename(p) != out_name)
     if not paths:
-        print(f"no *_eps.csv files found in {outdir}")
+        print(f"no *_eps_mc.csv files found in {outdir}")
         return None
     rows, skipped = [], []
     for p in paths:

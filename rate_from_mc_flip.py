@@ -143,7 +143,7 @@ def double_flip_fraction(arr):
 @dataclass
 class EpsResult:
     eps: np.ndarray       # (nb,)   per-electron flip probability in each |eta| bin
-    #err: np.ndarray       # (nb,)   toy standard deviation (nan if a cell is empty)
+    err: np.ndarray       # (nb,)   toy standard deviation (nan if a cell is empty)
     n_pair: np.ndarray    # (nb,nb) events with both electrons prompt+matched, [bin(e0), bin(e1)]
     n_ss: np.ndarray      # (nb,nb) of those, events with exactly one flipped electron
 
@@ -151,6 +151,30 @@ class EpsResult:
     def P(self):
         with np.errstate(invalid="ignore", divide="ignore"):
             return self.n_ss / self.n_pair
+
+def eps_toy_errors(n_pair, n_ss, ntoys=1000, seed=12345):
+    """Std of eps over binomial toys of the unique (upper-triangle) SS counts."""
+    rng = np.random.default_rng(seed)
+    nb = n_pair.shape[0]
+    iu = np.triu_indices(nb)
+    n, p = n_pair[iu], n_ss[iu] / n_pair[iu]
+    toys = rng.binomial(n, p, size=(ntoys, len(n)))
+    out = np.empty((ntoys, nb))
+    for t, row in enumerate(toys):
+        P = np.zeros((nb, nb))
+        P[iu] = row / n
+        P = P + P.T - np.diag(np.diag(P))           # mirror, diagonal once
+        out[t] = recover_eps(P)
+    return np.nanstd(out, axis=0, ddof=1)
+
+
+def charge_flip_eps(n_pair, n_ss):
+    nb = n_pair.shape[0]
+    if (n_pair == 0).any():
+        nan = np.full(nb, np.nan)
+        return EpsResult(nan, nan.copy(), n_pair, n_ss)
+    P = n_ss / n_pair
+    return EpsResult(recover_eps(P), eps_toy_errors(n_pair, n_ss), n_pair, n_ss)
 
 def _symmetrize(n):
     """Pool (i,j) and (j,i): the pair is unordered. Diagonal is counted once."""
@@ -185,15 +209,6 @@ def recover_eps(P):
         x = -x
     return (1 - x) / 2
 
-
-def charge_flip_eps(n_pair, n_ss):
-    nb = n_pair.shape[0]
-    if (n_pair == 0).any():
-        return EpsResult(np.full(nb, np.nan), n_pair, n_ss)
-    P = n_ss / n_pair
-    return EpsResult(recover_eps(P), n_pair, n_ss)
-
-
 # -------------------------------------------------------------------- output
 def print_report(year, bins, n_double, n_events, eps, edges, tight_charge=0, var="eta"):
     lab = VARIABLES[var]["label"]
@@ -211,11 +226,8 @@ def print_report(year, bins, n_double, n_events, eps, edges, tight_charge=0, var
             print(f"  [{edges[i]:.1f},{edges[i+1]:.1f}) x [{edges[j]:.1f},{edges[j+1]:.1f}):  "
                   f"{eps.n_ss[i, j]:>6} / {eps.n_pair[i, j]:>8}  = {eps.P[i, j]:.5f}")
     for k in range(nb):
-        print(f"eps_{k}  {edges[k]:.1f} <= {var} < {edges[k+1]:.1f}:  {eps.eps[k]:.5f}")
+        print(f"eps_{k}  {edges[k]:.1f} <= {var} < {edges[k+1]:.1f}:  {eps.eps[k]:.5f} +- {eps.err[k]:.5f}")
     print()
-
-
-
 
 
 
@@ -238,7 +250,7 @@ if __name__ == "__main__":
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--var", choices=list(VARIABLES), default="eta", help="variable to bin the flip rate in")
     parser.add_argument("--edges", "--eta-edges", dest="edges", type=float, nargs="+", default=None, help="bin edges, increasing (default: per variable, see VARIABLES)")
-    parser.add_argument("--outdir", default=None, help="output directory (default: mc_flip_results)")
+    parser.add_argument("--outdir", default=None, help="output directory (default: mc_flip)")
     parser.add_argument("--no-plots", action="store_true")
     parser.add_argument("--year", default=None, help="only this year (e.g. 2024)")
     parser.add_argument("--run",  default=None, help="only this run/dataset tag (e.g. Run2024H-Prompt-v1)")
@@ -256,7 +268,7 @@ if __name__ == "__main__":
     
     ROOT.EnableImplicitMT()
 
-    outdir = args.outdir or "mc_flip_results"
+    outdir = args.outdir or "mc_flip"
 
     if args.merge:
         merge_eps_csv(outdir)

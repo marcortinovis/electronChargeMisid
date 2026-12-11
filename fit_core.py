@@ -2,26 +2,11 @@ import time
 import numpy as np
 import os
 import ROOT
-import argparse
-from search_files import SearchFiles
-import json, csv, sys, datetime
+import csv, sys, datetime
 ROOT.gROOT.SetBatch(True)   # canvases are saved, never displayed
-import subprocess
 
 from save_results import save_results, EPS_CSV_HEADER
 
-searchFiles = SearchFiles()
-redirector = 'root://eoscms.cern.ch/'
-
-def nanoGetSampleFiles(path, name):
-  _files = searchFiles.searchFiles(path, name, redirector=redirector)
-  if len(_files)==0:
-    print('zero files found!', path, name)
-  return  {name : _files}
-
-from year_samples import DATA
-
-treeBaseDir = '/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano'
 
 MZ = 91.1876      # GeV, PDG (fixed Breit-Wigner mean for the "bwdcb" signal)
 GAMMA_Z = 2.4955  # GeV, PDG
@@ -402,57 +387,6 @@ def run_fit(files, eta_edges=(0., 1., 1.5, 2.), verbose=False,
     return fit, m
 
 
-def condor_submit(jobs, args):
-    """Write one wrapper + one submit file (one 'queue' per (year, run)) and submit it."""
-    script  = os.path.abspath(__file__)
-    workdir = os.path.dirname(script)
-    logdir  = os.path.abspath(args.logdir)
-    outdir  = os.path.abspath(args.outdir)      # must be reachable from the worker (EOS / shared fs)
-    os.makedirs(logdir, exist_ok=True)
-    os.makedirs(outdir, exist_ok=True)
-
-    # wrapper: environment + run the same script
-    wrapper = os.path.join(logdir, "run_job.sh")
-    with open(wrapper, "w") as f:
-        f.write(f"#!/bin/bash\n{args.setup}\ncd {workdir}\nsource setup.sh \npython3 {script} \"$@\"\n")
-    os.chmod(wrapper, 0o755)
-
-    common = f"--outdir {outdir} --eta-edges {' '.join(str(e) for e in args.eta_edges)} --signal {args.signal}"
-    if args.verbose:  common += " --verbose"
-    if args.no_plots: common += " --no-plots"
-    if args.two_stage: common += " --two-stage"
-    if args.tight_charge: common += f" --tight-charge {args.tight_charge}"
-    if args.dump_only: common += " --dump-only"
-
-    lines = [
-        f"executable     = {wrapper}",
-        "universe       = vanilla",
-        "should_transfer_files = NO",
-        f"request_cpus   = 1",
-        f"request_memory = {args.memory}",
-        f'+JobFlavour    = "{args.flavour}"',
-        "MY.SendCredential = True",          # CERN: needed to read/write EOS from the worker
-        "",
-    ]
-    for year, sd in jobs:
-        name = f"{year}_{sd}_{args.signal}" + ("_2stage" if args.two_stage else "") \
-               + (f"_tc{args.tight_charge}" if args.tight_charge else "")
-        lines += [
-            f"arguments = --year {year} --run {sd} {common}",
-            f"output    = {logdir}/{name}.out",
-            f"error     = {logdir}/{name}.err",
-            f"log       = {logdir}/{name}.log",
-            "queue",
-            "",
-        ]
-    sub = os.path.join(logdir, "fit.sub")
-    with open(sub, "w") as f:
-        f.write("\n".join(lines))
-    print(f"wrote {sub} ({len(jobs)} jobs)")
-    if not args.dry_run:
-        subprocess.run(["condor_submit", sub], check=True)
-
-
 def merge_eps_csv(outdir, out_name="summary_eps.csv"):
     """Merge the per-fit <tag>_eps.csv files of `outdir` into one table `outdir/out_name`.
     - rows are sorted by (run, signal, param): the order must not depend on the file names, because
@@ -491,91 +425,3 @@ def merge_eps_csv(outdir, out_name="summary_eps.csv"):
     for p, why in skipped:
         print(f"  skipped {p}: {why}")
     return out
-
-
-# - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # - # 
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run data-driven charge mis-identification rate calculation")
-    parser.add_argument("--verbose", action="store_true")
-    parser.add_argument("--eta-edges", type=float, nargs="+", default=[0., 1., 1.5, 2.], help="|eta| bin edges, in increasing order")
-    parser.add_argument("--outdir", default=None)
-    parser.add_argument("--no-plots", action="store_true")
-    parser.add_argument("--merge", action="store_true",
-                        help="merge the per-fit <tag>_eps.csv files in --outdir into summary_eps.csv and exit (run after the jobs finish)")
-    parser.add_argument("--signal", choices=SIGNALS, default="voigt",
-                        help="signal shape: voigt, dcb (double-sided Crystal Ball), bwdcb (Breit-Wigner x DCB, FFT convolution)")
-    parser.add_argument("--year", default=None, help="only this year (e.g. 2024)")
-    parser.add_argument("--run",  default=None, help="only this run/dataset tag (e.g. Run2024H-Prompt-v1)")
-    parser.add_argument("--submit", action="store_true", help="submit one HTCondor job per (year, run)")
-    parser.add_argument("--dry-run", action="store_true", help="with --submit: write the submit file only")
-    parser.add_argument("--logdir", default="condor_logs")
-    parser.add_argument("--flavour", default="tomorrow")
-    parser.add_argument("--memory", default="8GB")
-    parser.add_argument("--setup", default="source /cvmfs/sft.cern.ch/lcg/views/LCG_109a/x86_64-el9-gcc13-opt/setup.sh",
-                        help="shell line(s) that set up ROOT on the worker (use what you use interactively)")
-    parser.add_argument("--two-stage", action="store_true",
-                        help="fit in two stages: all parameters float, then shapes are frozen and only N_sig, N_bkg, eps float")
-    parser.add_argument("--tight-charge", nargs="?", const=2, default=0, type=int, choices=[0, 1, 2],
-                        metavar="{0,1,2}",
-                        help="require Electron_tightCharge >= N for both electrons. "
-                             "Not passed: 0 (no cut). Passed without value: 2. Passed with a value: that value")
-    parser.add_argument("--dump-only", action="store_true",
-                        help="only write the <tag>_events.npz files ... and skip the fit")
-    args = parser.parse_args()
-
-    if args.outdir is None:
-        args.outdir = ("data_fit_results" if not args.two_stage else "data_fit_results_2stage") \
-                      + (f"_tc{args.tight_charge}" if args.tight_charge else "")
-
-    if not args.verbose:
-        ROOT.RooMsgService.instance().setGlobalKillBelow(ROOT.RooFit.WARNING)
-        ROOT.gErrorIgnoreLevel = ROOT.kError   # hides ROOT info and warnings, including TClass
-
-    if len(args.eta_edges) < 2 or np.any(np.diff(args.eta_edges) <= 0):
-        raise ValueError("--eta-edges needs at least two strictly increasing values")
-
-    if args.merge:
-        merge_eps_csv(args.outdir)
-        sys.exit(0)
-
-
-
-    # list of (year, run) to process
-    jobs = [(year, sd) for year in DATA for _, sd in DATA[year]['DataRun']
-            if (args.year is None or year == args.year) and (args.run is None or sd == args.run)]
-    if not jobs:
-        parser.error("no (year, run) matches --year/--run")
-
-    if args.submit:
-        condor_submit(jobs, args)
-        sys.exit(0)
-
-    tag_suffix = (f"_{args.signal}") \
-                 + ("_2stage" if args.two_stage else "") \
-                 + (f"_tc{args.tight_charge}" if args.tight_charge else "")
-
-
-    for year, sd in jobs:
-        files_dataRun = []
-        for pd in DATA[year]['DataSets']:
-            files = nanoGetSampleFiles(
-                os.path.join(treeBaseDir, DATA[year]['dataReco'], DATA[year]['dataSteps']),
-                pd + '_' + sd
-            )
-            if len(list(files.keys())) != 1:
-                raise ValueError(f"Expected one file list for {pd + '_' + sd}")
-            fs = next(iter(files.values()))
-            if not(all("EGamma" in s for s in fs)):
-                raise ValueError(f"Unexpected file from DataSet != 'EGamma'. (coming from {list(files.keys())[0]}")
-            files_dataRun += fs
-
-        try:
-            run_fit(files_dataRun, eta_edges=args.eta_edges, verbose=args.verbose,
-                    tag=f"{year}_{sd}{tag_suffix}", outdir=args.outdir, make_plots=not args.no_plots,
-                    signal=args.signal, two_stage=args.two_stage, tight_charge=args.tight_charge,
-                    dump_only=args.dump_only,
-                    meta=dict(year=year, run=sd, data_reco=DATA[year]['dataReco'], data_steps=DATA[year]['dataSteps']))
-
-        except ValueError as e:
-            parser.error(str(e))
