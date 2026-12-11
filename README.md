@@ -15,6 +15,11 @@ Module to list all the DATA and MC samples considered.
 Module for saving and plotting functions, used by `fit_core.py` and `rate_from_mc_flip.py`.
 <br><br>
 
+`validate_fit.py`
+
+Module for the validation of fit results, checking for warnings, parameters at limit, errors.
+<br><br>
+
 ___
 
 `fit_core.py`
