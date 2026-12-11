@@ -6,7 +6,13 @@ Mutuated from [latinoRDF](https://github.com/latinos/plotsConfigurationsRDF/). `
 <br><br>
 
 `year_samples.py`
+
 Module to list all the DATA and MC samples considered.
+<br><br>
+
+`save_results.py`
+
+Module for saving and plotting functions, used by `fit_core.py` and `rate_from_mc_flip.py`.
 <br><br>
 
 ___
@@ -45,13 +51,6 @@ Module for plotting mc counting results, called by `rate_from_mc_flip.py`.
 `variables.py`
 
 Helper for `mc_plotting.py`.
-<br><br>
-
-___
-
-`save_results.py`
-
-Module for saving and plotting functions, used by `fit_core.py` and `rate_from_mc_flip.py`.
 <br><br>
 
 ___
