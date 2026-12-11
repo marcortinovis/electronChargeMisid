@@ -1,7 +1,37 @@
-`lib` and `setup.sh` are mutuated from [latinoRDF](https://github.com/latinos/plotsConfigurationsRDF/) and needs to be called before running the fits.
+# Electron Charge Misidentification Rate
+## an attempt in estimiation
 
-`rate_from_data.py` reads the DATA of all Run3 years and estimates the electron misidentification charge with Z-peak fits in different |η| regions.
+`lib` and `setup.sh`
 
-`save_results.py` is a module for saving and plotting functions, used by `rate_from_data.py`.
+Mutuated from [latinoRDF](https://github.com/latinos/plotsConfigurationsRDF/). `setup.sh` needs to be called before running the fits.
+<br><br>
 
-`epsilon_in_years.py` plots the misidentification rates as a function of time, using the results of `rate_from_data.py`.
+
+`fit_core.py`
+
+The fit script (Unbinned MLL). Divides the events in $\left(\left|\eta_i\right|, \left|\eta_j\right|\right)$ regions, separating $SS$ and $OS$ and performing a joint fit to estimate the charge misidentification rates $\epsilon_i$. Serves as the core of `rate_from_fit.py`.
+<br><br>
+
+
+`rate_from_fit.py`
+
+Is based on `fit_core.py`. Fits the specified samples: `--samples DATA` or `--samples MONTECARLO`. Can be submitted as HTCondor jobs.
+<br><br>
+
+
+`rate_from_mc_flip.py`
+
+Computes the charge misidentification rate from MC using GEN level info. Uses either $\left|\eta\right|$ bins or $p_T$ bins. Can be submitted as HTCondor jobs.
+<br><br>
+
+
+`save_results.py`
+
+Module for saving and plotting functions, used by `fit_core.py` and `rate_from_mc_flip.py`.
+<br><br>
+
+
+`epsilon_in_years.py`
+
+Plots the misidentification rates as a function of time, using the results from `rate_from_fit.py` and `rate_from_mc_flip.py`.
+<br><br>
